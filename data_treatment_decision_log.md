@@ -4,7 +4,13 @@ Project: Microfinance Diffusion: Network Features and Household Take-up (ML in E
 
 This log replaces an earlier version that recorded choices you had not made. Every "What I decided" line below is your decision. Anything I filled in myself is listed at the end, under "Small details I filled in, for your review". All numbers come from the notebooks as last run.
 
-How literature is cited: each entry names the exact paper and says how it was used. Each paper is marked with how much of it was actually read. "Paper PDF in the folder" means the file `final_project/diffusion_microfinance.pdf`, whose text I extracted with a script and searched, not read page by page. "Search summary only" means I saw a web-search summary, not the paper, so the claim must be verified before you cite it.
+How literature is cited. Each Basis section names the exact paper and quotes what it found, with page, section or table numbers. It then says how that bears on the decision: it **supports** it, **qualifies** it (supports it with a condition), **contradicts** it, or is **silent** on it. It also says where the paper's setting differs from ours. The papers were read in full in December 2026 unless marked otherwise. The fuller notes, with every quote, are in `literature_notes.md` (Notion: "Part 5c. Literature notes").
+
+Two BCDJ versions are cited:
+- **BCDJ NBER draft:** the PDF in the folder, `final_project/diffusion_microfinance.pdf`. It is NBER Working Paper 17743 (January 2012), an earlier draft, not the published article.
+- **BCDJ Science (2013):** the published article and its supplement, read online.
+
+An earlier version of this log called the folder PDF the 2013 paper and relied on search summaries for several papers. Those claims have been checked against the papers and corrected here.
 
 ### Which households are the rows (the sample)
 
@@ -16,7 +22,10 @@ How literature is cited: each entry names the exact paper and says how it was us
 
 **What I decided.** Non-leader households in the 43 villages are the primary sample (8,441 rows). All households stays available as a filter on the `leader` column in `features_full.parquet`.
 
-**Basis.** BCDJ paper (PDF in the folder, text extracted): BSS identifies "leaders" (teachers, self-help-group leaders and so on) and informs them first; about 12% of households have leaders; leaders take up at about 25% against an overall 18.5%. No other literature was used for this choice.
+**Basis.** BCDJ Science (2013) and its supplement.
+- **What it found:** leaders are "teachers, leaders of self-help groups, and shopkeepers," plus "doctors, pujaris/elders, or political/community/organization leaders" (supplement p. 3). "12% of households have a member designated as a leader" and "One quarter of leaders participate" (supplement p. 4). BCDJ's model treats leaders as the households that were informed first and studies how take-up spreads from them to everyone else.
+- **How this bears on the decision:** it supports it. Leaders are a different kind of household: chosen by the bank, told directly, and taking up at a different rate. So "which network features predict take-up after hearing through the network" is a question about non-leaders. Our numbers match: 12.1% of households are leaders, and leaders take up at 23.6%.
+- **No other literature was used.**
 
 ### Which villages
 
@@ -29,7 +38,11 @@ How literature is cited: each entry names the exact paper and says how it was us
 
 **What I decided.** Exclude the six villages and log it as open (see Open questions).
 
-**Basis.** BCDJ paper (PDF in the folder, text extracted): "Our analyses below focus on the 43 villages in which BSS introduced the program"; the data release README (`datav4.0/README.pdf`) lists an `MF##` file per village but does not say which villages these are. No other literature.
+**Basis.** BCDJ NBER draft (folder PDF; text extracted by script, so the wording is not checked page by page).
+- **What it says:** "Our analyses below focus on the 43 villages in which BSS introduced the program." Science Table 3 also has n = 43 villages.
+- **How this bears on the decision:** it supports restricting to the 43. It is silent on the six extra villages.
+- **The data README** (`datav4.0/README.pdf`) lists an `MF##` file per village but does not say which villages these are.
+- **No other literature.**
 
 ### What the analysis is for (prediction first)
 
@@ -41,7 +54,9 @@ How literature is cited: each entry names the exact paper and says how it was us
 
 **What I decided.** Prediction first. Double lasso, any focal leader variable, and causal methods are deferred.
 
-**Basis.** Your reasoning. Shalizi and Thomas (2011), "Homophily and Contagion Are Generically Confounded in Observational Social Network Studies", Sociological Methods & Research 40(2) (search summary only), was used as a caution: household traits can predict adoption through homophily without any influence, so good prediction is not evidence of influence.
+**Basis.** Your reasoning, plus one paper used as a caution: Shalizi and Thomas (2011), "Homophily and Contagion Are Generically Confounded in Observational Social Network Studies", Sociological Methods & Research 40(2): 211–239 (full text, arXiv version 3).
+- **What it found:** homophily, contagion and covariate effects are "generically … confounded with each other. Distinguishing them from one another requires strong assumptions" (abstract). Also: "even when the true causal effect of the homophilous trait is zero, the trait can still act as a strong predictor of the outcome" (§1, p. 3).
+- **How this bears on the decision:** it supports putting prediction first. From one snapshot of a network, influence cannot be separated from similarity without strong assumptions. A prediction exercise does not need that separation, but its results cannot be read as influence.
 
 ### Where network position is measured (the survey problem)
 
@@ -54,11 +69,31 @@ How literature is cited: each entry names the exact paper and says how it was us
 
 **What I decided.** Whole village web, plus a survey-status flag (`surveyed`) as a feature, plus a surveyed-only comparison file. The comparison file contains the 3,800 surveyed households among the primary rows, with their positions still measured on the whole web (you chose this version over building a second network).
 
-**Basis.** Chandrasekhar and Lewis, "Econometrics of Sampled Networks" (working paper, Stanford; search summary only): partly observed networks bias network statistics such as degree even when sampling is random; samples where nominated neighbors are observed push the degree distribution down; their corrections assume random sampling, which does not hold here. BCDJ paper (PDF in the folder, text extracted): only about half of households were surveyed, and the authors applied Chandrasekhar and Lewis's analytic corrections under random sampling. That correction was not applied here (see Open questions). The literature shows the bias exists whichever way positions are measured and offers no clear winner.
+**Basis.** Chandrasekhar and Lewis, "Econometrics of Sampled Networks" (working paper, version of 21 November 2016, full text).
+
+What it found:
+- **Our design is their "star subgraph":** surveyed households "can name their social connections, not only to other m−1 surveyed nodes, but connections to anyone from the list of n nodes" (§2.1.1, p. 7).
+- **Its analysis assumes surveyed households are randomly chosen** (p. 7), extended to missing-at-random samples (footnote 9).
+- **Bias exists even then:** "Even when nodes are selected randomly, the partial sampling induces non-classical measurement error … of unclear sign and magnitude" (p. 40). At a one-third sampling rate the mean bias in household-level regressions is 63% (p. 2).
+- **Degree:** surveyed households' degree is measured correctly ("there is no mismeasurement for d_i with i ∈ S", footnote 38, p. 33). The fix is to "use only i ∈ S or with the full sample transform the estimate by 1−(1−ψ)²" (p. 14).
+- **Whole web over surveyed-only:** "one is better off using the full sample and estimating and eliminating bias, rather than restricting to just the sampled nodes" (p. 14).
+- **Limits of the corrections:** they are "typically limited to network-level regressions" (p. 3). Eigenvector centrality and betweenness "do not permit easy analytical examination nor corrections" (p. 21).
+- **Applied to these same 43 villages (≈46% sampled):** correcting moves household eigenvector centrality from 5.5 to 6.6 percentage points, and inverse distance to the first-informed from 1.6 to 3.4 (pp. 36–37).
+
+How this bears on the decision: it **qualifies** it.
+- It supports measuring on the whole web rather than restricting to surveyed households.
+- It also says unsurveyed households' measures are biased, and it never proposes a "surveyed" flag. In lasso, elastic net or ridge, a 0/1 flag can shift the level for unsurveyed households but cannot change the slope of degree for them. That would need flag-by-feature interactions (flagged below). A random forest can learn those interactions itself.
+- Its corrections aim at correct coefficients, not prediction, and mostly at village-level regressions. So not applying them is defensible for prediction, but that is a choice, not something the paper endorses.
+- The sign flip it reports for a peer effect (p. 37) shows that answers can change with how the sample is handled. That is a reason to report the surveyed-only comparison.
+
+BCDJ:
+- **NBER draft:** "We apply analytic corrections proposed in [Chandrasekhar and Lewis]" (§2.3, p. 9).
+- **Science supplement (p. 5):** "the average degree estimates are computed only using surveyed households."
+- **Bearing:** BCDJ handled the problem by correcting and by using surveyed households only for degree. They did not use a flag.
 
 ### Which network layers (and why one is excluded)
 
-**The problem.** The data has 12 separate relationship networks ("channels": borrow money, lend money, give advice, help with a decision, kerosene or rice go and come, visit go and come, medical help, temple company, relatives, non-relatives), a combined network that merges them, and a layer called `andRelationships`. The paper mentions 13 dimensions of relationships, which does not match 12 channels plus the combined layer plus `andRelationships`. `andRelationships` has 244 ties in total across all 75 villages, and its matrices are not the size of the household list (183 by 183 for a village with 182 households).
+**The problem.** The data has 12 separate relationship networks ("channels": borrow money, lend money, give advice, help with a decision, kerosene or rice go and come, visit go and come, medical help, temple company, relatives, non-relatives), a combined network that merges them, and a layer called `andRelationships`. The BCDJ NBER draft mentions 13 dimensions of relationships and the Science article lists 12 questions; neither matches 12 channels plus the combined layer plus `andRelationships`. `andRelationships` has 244 ties in total across all 75 villages, and its matrices are not the size of the household list (183 by 183 for a village with 182 households).
 
 **Options.**
 - Combined layer only (14 network columns). Pros: fast to build and read. Cons: hides which kind of tie matters.
@@ -67,7 +102,14 @@ How literature is cited: each entry names the exact paper and says how it was us
 
 **What I decided.** Combined layer plus all 12 channels. `andRelationships` is excluded.
 
-**Basis.** The data release README (`datav4.0/README.pdf`) lists `adj_andRelationships` files but does not define them. The BCDJ paper (PDF in the folder, text extracted) says the network data cover "thirteen dimensions" without naming a layer that matches. Jackson, Rodriguez-Barraquer and Tan (2012), "Social Capital and Social Quilts: Network Patterns of Favor Exchange", American Economic Review 102(5) (search summary only), argues that favor exchange depends on shared friends; it was considered as a reason to keep channels separate and to add a "share of ties backed by a mutual friend" feature, but you did not select that feature.
+**Basis.** The data README (`datav4.0/README.pdf`) lists `adj_andRelationships` files but does not define them.
+
+BCDJ:
+- **NBER draft:** speaks of "thirteen dimensions."
+- **Science article (p. 1236498-2):** lists 12: visit-come, visit-go, kin, nonrelatives socialized with, medical advice, borrow money, lend money, borrow goods, lend goods, gets advice, gives advice, temple. Its supplement says the network is the union of these, at the household level (supplement p. 3).
+- **How this bears on the decision:** neither version describes anything that matches `andRelationships`, which supports excluding it. The Science list also does not line up exactly with the public file names: it has no "help decision", and it has "borrow goods" and "lend goods", which may correspond to the kerosene/rice files. Which file is which question is not documented (see Open questions).
+
+Considered but not used: Jackson, Rodriguez-Barraquer and Tan (2012), "Social Capital and Social Quilts: Network Patterns of Favor Exchange", American Economic Review 102(5). Not read; known from a search summary only. It suggested a "share of ties backed by a mutual friend" feature, which you did not select. It played no part in the decision.
 
 ### Which feature groups
 
@@ -77,7 +119,20 @@ How literature is cited: each entry names the exact paper and says how it was us
 
 **What I decided.** Own position, relation to leaders, and neighborhood composition. No village-summary columns.
 
-**Basis.** BCDJ paper (from a web-search summary, not checked in the extracted PDF text): take-up is higher when the first-informed households are more central. Beaman, BenYishay, Magruder and Mobarak (2021), "Can Network Theory-Based Targeting Increase Technology Adoption?", American Economic Review 111(6) (search summary only): central seeds raise diffusion and adoption often needs several sources. Chandrasekhar and Lewis (search summary only) say pooling villages as if they were draws from one distribution can mislead, which supports not using village summaries.
+**Basis.**
+
+BCDJ Science (2013).
+- **What it found:** village take-up is higher when the leaders are more central. In Table 3 (43 villages), leaders' diffusion centrality is 0.022 (s.e. 0.007) and communication centrality 0.766 (0.335). Leaders' degree is –0.005 (0.006), not significant. In supplement Table S3, eigenvector centrality alone is 1.721 (0.954) and betweenness alone 3.824 (1.086). Moving leaders' diffusion centrality from the 10th to the 90th percentile raises participation by 10.7 percentage points.
+- **How this bears on the decision:** it supports including network position and relation to leaders. The setting differs, though: BCDJ ask which *leader sets* make a *village* take up more. They never predict an individual household's take-up from its own position, so our household-level groups go beyond what they test.
+
+Beaman, BenYishay, Magruder and Mobarak (2021), "Can Network Theory-Based Targeting Increase Technology Adoption?", American Economic Review 111(6) (full text of the authors' January 2021 version).
+- **What it found:** in 200 Malawi villages, seeding chosen for complex contagion (people need ties to at least two informed farmers) gives "a 56% greater likelihood (p < 0.01) that at least one person other than the seeds adopts" (p. 5).
+- **How this bears on the decision:** it supports a group that relates each household to the first-informed households. The setting is an agricultural technique with randomized seeds.
+
+Chandrasekhar and Lewis (2016 version, full text).
+- **What it found:** "Treating them as draws from the same distribution can lead to misleading results" (footnote 5, p. 4). This is said about estimating a network-formation model across villages, not about prediction.
+- **How this bears on the decision:** it indirectly supports not adding village summaries, because villages differ in ways a few summaries do not capture.
+- **Leaving out village summaries:** with 43 villages there are only 43 distinct values, which a flexible model can use to recognize villages. That is our own reasoning, not the paper's.
 
 ### Which measures of own network position
 
@@ -91,7 +146,21 @@ How literature is cited: each entry names the exact paper and says how it was us
 
 **What I decided.** All four bundles: degree, 2-step reach, average neighbor degree, eigenvector, k-core, harmonic closeness, betweenness and clustering, for the combined layer and each of the 12 channels (104 columns).
 
-**Basis.** No literature settled which measures to include; the choice follows the list in your Notion plan and the summary above.
+**Basis.** No paper says which household measures to include for predicting take-up. Three papers bear on parts of the choice.
+
+Banerjee, Chandrasekhar, Duflo and Jackson (2019), "Using Gossips to Spread Information", Review of Economic Studies (full text).
+- **What it found:** they use degree and eigenvector centrality as individual-level predictors of who is nominated as a good spreader. "Degree is insignificant," and "Eigenvector centrality is quite correlated with diffusion centrality … and hard to distinguish from it" (Table 7, p. 32). Diffusion centrality "approaches eigenvector centrality" as the number of steps grows (§3.1.2, p. 22).
+- **How this bears on the decision:** it supports including eigenvector centrality, which also stands in for diffusion centrality (see the leader entry). It does not test k-core, harmonic closeness or betweenness.
+
+BCDJ Science supplement.
+- **What it found:** taken one at a time, leaders' eigenvector centrality and betweenness both predict village take-up (Table S3, Panel C). Once all measures enter together, only diffusion or communication centrality stays significant.
+- **How this bears on the decision:** it supports including these measures, and warns that they overlap.
+- **Setting:** village level, leaders only.
+
+Centola (2010), "The Spread of Behavior in an Online Social Network Experiment", Science 329 (full text).
+- **What it found:** with "the exact same number of neighbors," behavior "reached 53.77% of the clustered networks, whereas only 38.26% … in the random networks" (p. 1196).
+- **How this bears on the decision:** it supports including clustering alongside degree, because spread differs with clustering when degree is held fixed.
+- **Setting:** an online, anonymous, low-cost behavior.
 
 ### Which features relate a household to leaders
 
@@ -103,7 +172,27 @@ How literature is cited: each entry names the exact paper and says how it was us
 
 **What I decided.** Simple counts and distances only: nearest-leader distance, a 0/1 flag for whether any leader can be reached, the number of leaders within 1, 2 and 3 steps (the number of distinct leader sources), and the share of a household's neighbors who are leaders. No diffusion centrality (78 columns across the 13 layers).
 
-**Basis.** Beaman et al. (2021) (search summary only): diffusion appears to follow complex contagion, meaning many farmers need to learn from several people before adopting; this motivated counting several leader sources within 1 to 3 steps instead of using only the nearest. BCDJ paper (PDF in the folder): diffusion centrality is the paper's own measure; its exact parameters were not found in the extracted text.
+**Basis.**
+
+Beaman et al. (2021) (full text, authors' version). Counting leader sources.
+- **What it found:** "Complex contagion is a diffusion process in which technology only diffuses when individuals are connected to at least two knowledgeable farmers" (p. 4). The data "are more consistent with the patterns generated by a complex (rather than simple) learning environment" (§5.2, p. 24).
+- **Their key individual-level variable is the number of seeds a farmer is tied to (one versus two):** farmers tied to two seeds are 8.4 percentage points more likely to have heard of the technique (p = 0.02). Adoption is 3.9 against 1.2 percentage points, but "we cannot statistically reject" the difference (p = 0.16) (§5.4, pp. 26–27). The authors call the evidence "suggestive – but not conclusive" (p. 6).
+- **How this bears on the decision:** it supports counting leaders within 1, 2 and 3 steps rather than only the distance to the nearest leader. Their regressor is essentially our "leaders within 1 step", and they also use "within path length 2 of at least one seed."
+- **Caveats:** their seeds were randomized, while BSS leaders were chosen by a rule. The adoption result is not significant.
+
+Centola (2010) (full text). Counting sources.
+- **What it found:** people were "significantly more likely to adopt after receiving a second signal than after receiving only one (P < 0.001)" (Fig. 3).
+- **How this bears on the decision:** it supports counting sources of exposure.
+- **Setting:** an online experiment.
+
+BCDJ Science (2013). Diffusion centrality.
+- **What it found:** diffusion centrality is defined as DC(g; q, T) = Σ_{t=1..T} (qg)^t · 1 (Eq. 5), with "q: the inverse of the first eigenvalue" and "T to the number of trimesters … (6.6 on average)." It is their headline predictor (Table 3).
+- **How this bears on the decision:** it **contradicts** leaving diffusion centrality out, as far as BCDJ's own question goes. Their question is which leader sets make a village take up more, while ours is household-level prediction.
+- **Correction:** an earlier version of this log said the parameters could not be found. They were missing only from the NBER draft in the folder, which has no diffusion centrality at all. With the Science parameters it could now be computed (flagged for discussion).
+
+Banerjee et al. (2019) (full text). Diffusion centrality.
+- **What it found:** "if T = 1, then diffusion centrality is proportional to (out) degree centrality … if T tends to ∞ … [it] approaches eigenvector centrality" (§3.1.2, p. 22). "Eigenvector centrality is quite correlated with diffusion centrality … and hard to distinguish from it" (p. 32).
+- **How this bears on the decision:** it **qualifies** leaving diffusion centrality out. Our features already include degree and eigenvector centrality, the two ends of DC, so much of what DC measures is covered. The leader-based version of DC is not.
 
 ### What neighbors look like, and similarity to neighbors
 
@@ -111,9 +200,74 @@ How literature is cited: each entry names the exact paper and says how it was us
 
 **Options.** Neighbors' average characteristics; the share of neighbors similar to the household on religion, on wealth proxies (roof type, rooms, beds, electricity), on caste, or on survey status. Caste is blank for many households (see the caste entry). Survey status is a survey-design variable, not a social similarity.
 
-**What I decided.** Neighbors' average rooms, beds and private-electricity share, plus the share of neighbors similar on religion, wealth proxies and caste (11 columns, measured on the combined layer). Not similarity on survey status.
+**What I decided.** Similarity to neighbors on religion, wealth proxies and caste. Not similarity on survey status. (Correction: an earlier version of this entry also listed, as your decision, the neighbor averages and the use of the combined layer. You did not choose those; they are now under "Small details I filled in". Which network defines a neighbor is part of the entry "Combined layer versus separate channels".)
 
-**Basis.** Shalizi and Thomas (2011) (search summary only): traits can predict an outcome that diffuses through a network through homophily, with zero influence, so these features should be read as predictive and not as evidence of influence.
+**Neighbors are network neighbors, not geographic ones.** A household's neighbors are the households it is tied to in the combined layer (tied on any of the 12 relationship questions). The census collected GPS coordinates (BCDJ paper), but no coordinates are in the files we have (the 19 columns of `household_characteristics.dta`, and no file in `datav4.0` mentions GPS or latitude), so geographic neighbors cannot be built.
+
+**Basis.**
+
+McPherson, Smith-Lovin and Cook (2001), "Birds of a Feather: Homophily in Social Networks", Annual Review of Sociology 27: 415–444 (full text).
+- **What it found:** "Homophily in race and ethnicity creates the strongest divides in our personal environments, with age, religion, education, occupation, and gender following in roughly that order" (p. 415). Religious homophily appears "in all societies with religious diversity" (p. 425). They separate baseline homophily, which comes from how large each group is, from homophily beyond that (p. 419).
+- **How this bears on the decision:** it supports similarity on religion and on caste, the closest analogue to ethnicity and ascribed status. It gives weaker support to wealth proxies.
+- **Caveats:** the review is mostly about the United States, and caste is not mentioned. Because of baseline homophily, "share of neighbors of the same caste" partly reflects the caste mix of the village (flagged).
+
+Shalizi and Thomas (2011) (full text).
+- **What it found:** "Social type is an indirect cue to network neighborhood, and accordingly predicts choices" (§3.1, p. 15). A trait "can still act as a strong predictor of the outcome" even when its causal effect is zero (§1, p. 3).
+- **How this bears on the decision:** it **qualifies** it. Similarity features are legitimate predictors, but a high importance for, say, same-caste share cannot be read as caste causing take-up. It may stand in for network position plus diffusion.
+
+BCDJ Science (2013).
+- **What it says:** homophily is named as the main threat to identifying diffusion ("homophily … or correlated unobserved stimuli"). The NBER draft's placebo test uses tile roofs, a wealth proxy correlated across neighbors.
+- **How this bears on the decision:** it supports that similarity on wealth proxies is a real pattern in these villages.
+
+The neighbor averages (rooms, beds, private electricity) were chosen by me, and no paper was used for them.
+
+### Combined layer versus separate channels (redundancy)
+
+**The problem.** The combined layer (`allVillageRelationships`) is exactly the union of the 12 channels: two households are tied in it if they are tied on at least one channel. I checked this in all 43 villages: the combined matrix equals "tied on at least one channel" for every pair (44,367 combined ties, no differences). The position and leader features exist for the combined layer and for each channel, so the question is whether keeping both is redundant. The 11 neighbor features use only the combined layer, which I chose without asking you.
+
+The redundancy is not perfect collinearity. Combined degree is not the sum of channel degrees: a pair tied on four channels adds 4 to the summed channel degrees but 1 to combined degree (the summed channel degrees average about 4 times combined degree). The other measures are not additive across layers at all. How much of each combined feature a linear fit on its 12 channel versions explains, in the primary sample (R-squared): degree 0.89, betweenness 0.77, leaders within 2 steps 0.72, eigenvector 0.71, harmonic closeness 0.71, nearest-leader distance 0.52, clustering 0.24.
+
+What the overlap does to each model: plain logit would be unstable (not the main model). Lasso tends to keep one feature from a highly correlated group and drop the rest, more or less arbitrarily, so a lasso choosing combined degree over advice degree would say little and could change across folds; this hurts interpretation, not prediction. Elastic net tends to keep or drop correlated features together. Ridge and random forests predict fine, but importance is split across the correlated copies.
+
+**Options.**
+- Combined plus channels everywhere, and extend the neighbor features to each channel. Pros: best for prediction; consistent across feature groups; fits the multiplexing paper below. Cons: redundant columns (11 times 13 = 143 neighbor columns); lasso selections must be read with care; sparse channels give many zeros.
+- Channels only, everywhere. Pros: no union-of-channels redundancy; every column names one relationship. Cons: loses the BCDJ-style network and the parts of the combined features the channels do not explain (clustering, leader distance).
+- Channels plus a multiplexity measure (how many channels a household's ties span). Pros: captures what the combined layer adds. Cons: a new feature you have not reviewed.
+- Keep as built: combined plus channels for position and leader features, combined only for neighbor features, and decide later.
+
+**What I decided.** Keep as built and decide later. Flagged for discussion.
+
+**Basis.**
+
+Chandrasekhar, Chaudhary, Golub and Jackson, "Multiplexing in Networks and Diffusion" (arXiv 2412.11957, version 2 of October 2025; also PNAS) (full text).
+- **What it did:** the data are not ours. Layer statistics come from a 2012 wave of the microfinance villages (75 villages, 89% of households sampled, 7 merged layers). The diffusion results come from the 68 villages of the 2019 cell-phone experiment, where the outcome is calls received, not microfinance.
+- **Single layers against the union:** in Table 1, seeds' diffusion centrality in the advice layer predicts spread with coefficient 6.410 (p = 0.010, R² = 0.313). Kerosene/rice gives 5.466 (p = 0.022) and social 4.266 (p = 0.022). The union gives 1.110 (p = 0.529, R² = 0.110). The aggregates "all perform worse than the individual layers."
+- **Combining the layers:** "a combination of the layers still provides significantly more prediction than just the advice layer" (Table 3, p. 14). Added after the layers, the union's marginal p-value is 0.884. The layers "are not simply noisy observations of a latent one-dimensional network" (p. 3).
+- **Overlap hurts:** more overlap across layers impedes spread from central seeds (–0.039, p = 0.022, Table 4).
+
+How this bears on the decision:
+- It strongly supports keeping the separate channels.
+- It suggests the combined layer adds little once the channels are in, without saying it does harm.
+- It offers a household multiplexing score (average share of layers shared with each neighbor) as a possible extra feature, which is flagged.
+- Caveats: village level, seeds' diffusion centrality, n = 68, another sample and outcome.
+
+DeFord and Pauls (2017), "A new framework for dynamical models on multiplex networks", arXiv 1507.00695 (full text). The second author is Scott D. Pauls; an earlier version of this log wrongly said Rockmore.
+- **What it found:** in the Karnataka villages there are "12 types of interaction, yielding 12 layers, all of which are quite sparse" (§1, p. 3). It says that BCDJ (2013) "aggregated the layer data into a single-layer network," and that "the dynamical effects of these layers can be obscured by either partial or complete aggregation" (§2.1, p. 6). It also says "analysis of the layers individually misses a fundamental property … the aggregate network has many fewer components" (§4, p. 25).
+- **How this bears on the decision:** it supports keeping both. Merging hides channel-specific signal, while single sparse channels miss how connected the village is overall. That is why combined clustering and leader distance are poorly explained by the channels (R² 0.24 and 0.52).
+
+BCDJ Science supplement (p. 3).
+- **What it found:** "We then took the union of this, indicating that a node is linked to another node if it has any single one of these relationships."
+- **How this bears on the decision:** this confirms our combined layer is BCDJ's network. They never use separate channels.
+
+Zou and Hastie (2005), "Regularization and variable selection via the elastic net", Journal of the Royal Statistical Society Series B 67(2): 301–320 (full text of the authors' revised preprint).
+- **What it found:** "If there is a group of variables among which the pairwise correlations are very high, then the lasso tends to select only one variable from the group and does not care which one is selected" (§1). Also, with highly correlated predictors, "the prediction performance of the lasso is dominated by ridge regression" (§1). The elastic net's grouping effect is that "the regression coefficients of a group of highly correlated variables tend to be equal" (§2.3, Theorem 1), and "the lasso doesn't possess the grouping effect." The theorem is for squared-error loss.
+- **How this bears on the decision:** it **qualifies** keeping both. Prediction is fine, but which of combined degree and the channel degrees a lasso keeps is close to arbitrary, so a lasso zero does not mean "irrelevant." It supports preferring elastic net or ridge when the redundant block is kept.
+
+Strobl, Boulesteix, Kneib, Augustin and Zeileis (2008), "Conditional variable importance for random forests", BMC Bioinformatics 9: 307 (full text).
+- **What it found:** forest importance measures "show a bias towards correlated predictor variables." With ordinary permutation, "importance scores of the correlated predictor variables are highly overestimated," especially for small mtry (§3). The conditional version reduces this but "cannot entirely eliminate" it (§5).
+- **How this bears on the decision:** keeping both does not hurt forest prediction. But the importance of every degree version will be inflated, so use conditional importance or permute each block together (flagged).
+
+No paper says never to include both.
 
 ### How to code a household with no ties or no path to a leader
 
@@ -126,7 +280,16 @@ How literature is cited: each entry names the exact paper and says how it was us
 
 **What I decided.** Fixed distance of 10 plus a reachability flag.
 
-**Basis.** No literature found on this. Every finite distance in the data is below 10.
+**Basis.** No paper endorses or criticizes a fixed value plus a flag. Every finite distance in the data is below 10. One paper bears on the problem.
+
+Chandrasekhar and Lewis (2016 version, full text).
+- **What it does:** "If there is no such finite path, we put γ(i,j)=∞" (p. 14), and average path length is "the mean taken over all finite paths" (p. 15). In the Karnataka application, the household regressions use inverse distance to the first-informed households (p. 37), which turns "no path" into 0.
+- **Sampling makes paths look longer and can break villages apart:** "due to sampling, paths on graphs seem longer than they truly are," and "the network can shatter, yielding 'islands' of disconnected sets" (p. 16).
+
+How this bears on the decision: it **qualifies** it.
+- Many of our "no path" households may be cut off only because of sampling. All 455 with no ties are unsurveyed.
+- Inverse distance (no path = 0) is the coding this paper uses, and a natural robustness check against the fixed 10 (flagged).
+- In lasso, elastic net and ridge, the value 10 enters linearly, so its arbitrary size affects the fitted slope. The flag only partly offsets this.
 
 ### How to handle village identity
 
@@ -139,7 +302,19 @@ How literature is cited: each entry names the exact paper and says how it was us
 
 **What I decided.** Village ID is used only to group train/test splits.
 
-**Basis.** Roberts et al. (2017), "Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure", Ecography 40(8): 913-929 (search summary only): random cross-validation on structured data is over-optimistic; blocked splitting is recommended. Chandrasekhar and Lewis (search summary only): pooling villages as if they were draws from the same distribution can mislead; a separate working paper (also summary only) notes that networks with the same average degree can differ greatly in density and clustering. No source was found recommending within-village normalization.
+**Basis.**
+
+Roberts, Bahn, Ciuti, Boyce, Elith, Guillera-Arroita, Hauenstein, Lahoz-Monfort, Schröder, Thuiller, Warton, Wintle, Hartig and Dormann (2017), "Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure", Ecography 40(8): 913–929, doi 10.1111/ecog.02881. Abstract only; the article is paywalled, so no section or page quotes.
+- **What it found:** with structured data, "when performing cross-validation, these structures are regularly ignored, resulting in serious underestimation of predictive error." "Block cross-validation is nearly universally more appropriate than random cross-validation if the goal is predicting to new data." It also warns that "the blocking strategy must be carefully considered," because blocking can force extrapolation and overstate errors.
+- **How this bears on the decision:** it supports grouping folds by village. Households in a village share a network and the same rollout, so random household folds would overstate accuracy.
+- **What village folds estimate:** how well we predict take-up in a *new* village. That can be pessimistic for prediction within villages already seen. With 43 villages, folds may be uneven in take-up.
+- **Setting:** ecology.
+
+Chandrasekhar and Lewis (2016 version, full text).
+- **What it found:** "Treating them as draws from the same distribution can lead to misleading results" (footnote 5, p. 4). Forcing one network-formation parameter on all villages gives "little reduction in bias, showing that allowing for heterogeneity is essential" (p. 35). They cluster standard errors "at the graph level in vertex-level regressions" (p. 25).
+- **How this bears on the decision:** it gives indirect support. Villages differ in important ways, which is the reason for grouping by village. It says nothing about village columns in a prediction model.
+
+No paper was found recommending within-village normalization. An earlier version of this log cited "a separate working paper" on networks with the same average degree differing in density. It was never identified and has been removed.
 
 ### How to handle missing covariates
 
@@ -152,7 +327,25 @@ How literature is cited: each entry names the exact paper and says how it was us
 
 **What I decided.** Fill in plus flag, and the surveyed-only comparison file.
 
-**Basis.** Josse, Chen, Prost, Varoquaux and Scornet, "On the consistency of supervised learning with missing values" (arXiv 1902.06931; Statistical Papers, 2024) (search summary only): filling with a constant is consistent for prediction when missingness is uninformative, and adding a missing-indicator helps when it is informative. Groenwold, White, Donders, Carpenter, Altman and Moons (2012), "Missing covariate data in clinical research: when and when not to use the missing-indicator method for analysis", CMAJ 184(11) (search summary only): the indicator method is fine for randomized settings and prediction but can bias coefficients in observational studies, so covariate coefficients here should not be read causally.
+**Basis.**
+
+Josse, Chen, Prost, Varoquaux and Scornet, "On the consistency of supervised learning with missing values" (arXiv 1902.06931, 2024 revision; Statistical Papers 2024). Full text, read through a web tool that shortens quotes, so spot-check them before citing.
+
+What it found:
+- "Imputing with a constant prior to learning is consistent when missing values are not informative" (abstract).
+- Theorem 3 (§4.2): this holds with "a universally consistent algorithm," and "the precise imputed value α does not matter." It extends to discrete variables by adding a "missing" category. "It is preferable to use the same imputation for the training and test sets."
+- When missingness relates to the outcome, "good performances can only be obtained if the mask is added as input variable" (§5.2).
+- For forests, "mean imputation also achieves good performances … though adding a mask helps" (§5.3).
+- For linear models, "Adding the indicator matrix in the data changes almost nothing here" (§5.4).
+
+How this bears on the decision: it **qualifies** it.
+- Constant or UNKNOWN filling plus flags is the approach the paper recommends for prediction, and an UNKNOWN category is its extension to discrete variables.
+- The support is strongest for the random forest and weak for lasso, elastic net and ridge, which are not "universally consistent" learners.
+- Caste filled from the individual file is a second source, not imputation, and the paper does not cover it. Keeping the flag follows its advice.
+
+Groenwold, White, Donders, Carpenter, Altman and Moons (2012), "Missing covariate data in clinical research: when and when not to use the missing-indicator method for analysis", CMAJ 184(11): 1265. Full text on PubMed Central, read through the same web tool.
+- **What it found:** in randomized trials the method "will give unbiased estimates." In nonrandomized studies it "will almost always give biased results," because the estimate is "only partially adjusted for confounding." Its "use should be limited to randomized trials only." The paper never discusses prediction.
+- **How this bears on the decision:** it is **silent** on the decision itself, since it is about estimating effects. It does imply that coefficients on filled-in variables and their flags must not be read as adjusted effects. An earlier version of this log said the paper endorses the method for prediction; it does not.
 
 With the individual-level covariates deferred, almost nothing needs numeric filling: the household file has no missing numbers. The fill-in-plus-flag logic is used for caste (filled from the individual file, flagged) and for the few unknown categories.
 
@@ -218,7 +411,30 @@ With the individual-level covariates deferred, almost nothing needs numeric fill
 
 **What I decided.** One 0/1 column per category (all of them). You asked for a literature basis, otherwise this option.
 
-**Basis.** I found one study comparing dummy, contrast and Helmert coding in lasso ("Lasso with categorical predictors", escholarship.org/content/qt40b200z6; authors and year not verified; search summary only). It reports that lasso fits differ across codings while group lasso selection was stable. So no literature supports this choice over the alternatives; it is a default. Plain lasso and elastic-net results depend on the coding. Revisit with group lasso (one group per variable) at the modelling stage.
+**Basis.**
+
+Huang and Montoya (2020), "Lack of Robustness of Lasso and Group Lasso with Categorical Predictors: Impact of Coding Strategy on Variable Selection and Prediction", UCLA Library Prize for Undergraduate Research, eScholarship qt40b200z6 (full text, 48 pages). This is an undergraduate paper, not peer-reviewed. It uses one wage dataset and a small simulation, with a continuous outcome.
+
+What it found:
+- "Lasso models heavily depend on the choices of coding strategies (types of coding strategies and choices of reference categories) for categorical variables" (p. 16).
+- Our coding, all k dummies, is "the default method for fitting factors in lasso regression in … STATA," but "using singular design matrices does not solve the inconsistency for lasso in variable selection or prediction accuracy" (pp. 14–15).
+- "Group lasso's variable selection is not affected by the coding strategy," but "coding strategies still affect the prediction accuracy of group lasso models" (pp. 20–21).
+- Tree models "are unaffected by coding strategy" (p. 26).
+
+How this bears on the decision: it **qualifies** it.
+- One column per category avoids choosing a reference category, but it does not make lasso or elastic-net results independent of coding.
+- Selection of whole variables needs group lasso.
+- The random forest is unaffected.
+
+Yuan and Lin (2006), "Model selection and estimation in regression with grouped variables", Journal of the Royal Statistical Society Series B 68(1): 49–67 (full text).
+- **What it found:** a factor "can be expressed through a group of dummy variables" (§1, p. 49). Plain lasso selects "based on the strength of individual derived input variables rather than the strength of groups … often resulting in selecting more factors than necessary," and "the solution depends on how the factors are orthonormalized" (p. 51). "The group lasso encourages sparsity at the factor level," and the solution "does not depend on the particular sets of orthonormal contrasts" (§2, p. 53), provided each group is orthonormalized first.
+- **How this bears on the decision:** it gives the formal reason lasso on dummies depends on coding, and the remedy: group lasso with orthonormalized groups (flagged for the modelling stage).
+
+Zou and Hastie (2005) (full text, preprint).
+- **What it found:** "the lasso does not even have a unique solution" when predictors are exactly dependent (Lemma 2, §2.3).
+- **How this bears on the decision:** a full set of dummies sums to the intercept, so the lasso solution may not be unique. Elastic net's ridge part makes it unique.
+
+No literature supports this coding over the alternatives. It remains a default.
 
 ### When to standardize features
 
@@ -238,7 +454,26 @@ With the individual-level covariates deferred, almost nothing needs numeric fill
 
 **What I decided.** Left out entirely. Flagged for later: this decision needs more thinking.
 
-**Basis.** Your reasoning ("obviously peer take-up predicts take-up, but we are interested in the network features that predict this take-up in the first place"). BCDJ paper (from a web-search summary of the paper, not checked in the extracted PDF text): once information passing is accounted for, an informed household's participation does not depend significantly on how many of its neighbors participated; this is relevant when you return to this decision. The PDF text does confirm the paper separates an "information effect" from an "endorsement effect".
+**Basis.** Your reasoning ("obviously peer take-up predicts take-up, but we are interested in the network features that predict this take-up in the first place"). Four papers bear on it, for when you return to this decision.
+
+BCDJ Science (2013), Table 1 (full text).
+- **What it found:** "participants are seven times as likely to pass information" (qP = 0.35 against qN = 0.05). "An informed household is not more likely to participate if its informed friends participate" (endorsement weight λ = –0.200, s.e. 0.146).
+- **How this bears on the decision:** it supports leaving peer take-up out. In BCDJ's model, neighbors' take-up matters through who passes on information, not through endorsement. So what drives a household's take-up is its position relative to informed households, which our features measure.
+
+Manski (1993), "Identification of Endogenous Social Effects: The Reflection Problem", Review of Economic Studies 60(3): 531–542. The published article was not read; the 1991 working paper (SSRI WP 9127) and the published abstract were.
+- **What it found:** an endogenous effect exists when "the propensity of an individual to behave in some way varies with the prevalence of that behavior in some reference group" (working paper §1, pp. 1–2). With the group's average outcome as a regressor, inference "remains problematic" because that average "is not just any function of x" (§2, p. 6).
+- **How this bears on the decision:** it supports leaving peer take-up out if its coefficient might be read as a peer effect. It is silent on pure prediction.
+- **A practical point:** neighbors' take-up is measured at the same time as the outcome.
+
+Shalizi and Thomas (2011) (full text).
+- **What it found:** contagion is confounded with homophily (abstract).
+- **How this bears on the decision:** it is consistent with leaving peer take-up out when results might be read as contagion.
+
+Centola (2010) (full text).
+- **What it found:** adoption rises with a second adopting contact (Fig. 3).
+- **How this bears on the decision:** this argues the other way. Reinforcement from adopting neighbors is the mechanism, so peer take-up could be a strong predictor.
+
+The decision stays flagged.
 
 ### Tools and format
 
@@ -358,6 +593,9 @@ How it is handled: nothing is dropped or filled in; the household number is simp
 
 I made these choices inside your decisions; you have not confirmed them.
 
+- The neighbor features (averages and similarity) are measured on the combined layer only, not on each channel. Flagged in "Combined layer versus separate channels".
+- The neighbor averages are rooms, beds and private-electricity share. You chose the similarity attributes, not these.
+
 - Households with no ties get 0 for all neighbor-based features, with a flag `nbr_has_ties`. This flag is identical to the combined-layer reachability flag in the primary sample (correlation 1.0), because the same 455 households have no ties and no path to a leader.
 - One household has a blank latrine value; it was set to UNKNOWN (1 household).
 - "Similar" on wealth proxies means the same roof type, the same electricity category, and the mean absolute difference in rooms and beds between a household and its neighbors.
@@ -370,48 +608,86 @@ I made these choices inside your decisions; you have not confirmed them.
 - The primary sample contains no column that is constant. The rarest are the UNKNOWN columns for latrine (1 household), electricity (3) and own/rent (5), and Christianity (8). They are kept, not dropped.
 - Final matrix: 225 feature columns for 8,441 rows (p/n about 0.027). Own position 104, relation to leaders 78, household covariates 24, neighborhood composition 11, caste 6, survey flags 2.
 
+## Suggested by the literature, for discussion (not decided)
+
+These came out of reading the papers. None has been built.
+
+- **Inverse distance to the nearest leader** (no path = 0) as a robustness check on the fixed distance of 10. This is the coding Chandrasekhar and Lewis use (p. 37).
+- **Cross-tabulate leader reachability against the `surveyed` flag.** Many "no path" cases may come from sampling (Chandrasekhar and Lewis, p. 16).
+- **Interactions of `surveyed` with the network features in the penalized models.** A main-effect flag cannot change the slope of degree for unsurveyed households (Chandrasekhar and Lewis).
+- **A household multiplexing score,** the average share of channels shared with each neighbor. It was found to matter for diffusion (Chandrasekhar, Chaudhary, Golub and Jackson, Table 4).
+- **Diffusion centrality, now computable** with BCDJ Science's parameters (q = 1/first eigenvalue, T about 6.6). Note that eigenvector centrality is hard to tell apart from it (Banerjee et al. 2019, p. 32).
+- **For the random forest,** conditional permutation importance, or permuting each correlated block together (Strobl et al. 2008).
+- **Prefer elastic net or ridge over plain lasso** while the combined layer and the channels are both kept (Zou and Hastie 2005).
+- **Group lasso with orthonormalized groups** for the category variables (Yuan and Lin 2006; Huang and Montoya 2020).
+- **Baseline homophily:** "share of neighbors of the same caste" partly reflects how large each caste is in the village (McPherson et al. 2001).
+
 ## Deferred for later
 
 - Peer take-up features (decision needs more thinking).
 - Individual-level covariates beyond caste (age, education, savings, self-help groups, work), and how to aggregate respondents to a household.
 - Double lasso, any focal leader variable, and causal methods.
-- Diffusion centrality, which needs the paper's spread rate and number of steps.
+- Diffusion centrality (its parameters are now known from BCDJ Science; see above).
 - Group lasso (one group per categorical variable), and group-level importance.
 - Placebo tests with fake leader sets; conditional logit on household pairs; group lasso over channels.
 
 ## Open questions
 
-- Why 6 villages (10, 28, 37, 41, 66, 77) have take-up files but are not in BCDJ's 43; whether they entered later.
+- Why 6 villages (10, 28, 37, 41, 66, 77) have take-up files but are not in BCDJ's 43, and whether they entered later.
 - What the `andRelationships` layer is, and why it is nearly empty and the wrong size.
+- Which public channel file matches which survey question. BCDJ Science lists "gets advice", "gives advice", "borrow goods" and "lend goods" but no "help decision"; the public files have `helpdecision` and the kerosene/rice files.
 - Whether a release of the data exists with the take-up dummy that the README describes in `household_characteristics.dta`. It would be keyed by `hhid` and would prove the take-up match household by household (see "The take-up variable described in the README is missing").
 - Why BCDJ's covariate file for village 48 (`hhcovariates48.csv`) has a different column layout from the other 42 villages (first column is beds, rooms appear in no column). It does not affect our data, but it may affect BCDJ's own model code (see "BCDJ's covariate file for village 48 has a different column layout").
-- How survey eligibility worked. The BCDJ supplement was summarized by a search snippet as saying a household was eligible for the individual survey if it had a woman aged 18 to 50 (unverified; the paper PDF in the folder says program eligibility is women aged 18 to 57). If eligibility depended on that, "surveyed" is not random, and the standard sampled-network corrections would not apply.
-- Whether to apply Chandrasekhar and Lewis's analytic degree correction, as BCDJ did, or to compare against the surveyed-only file only.
-- The paper's diffusion-centrality parameters, if diffusion centrality is added later.
+- **How households were chosen for the survey.** Chandrasekhar and Lewis treat the Karnataka sample as random ("randomly sampled at ≈46%", p. 36).
+  - A search snippet said the BCDJ supplement makes households eligible if they had a woman aged 18 to 50. This was not found in the reading and is unverified.
+  - The NBER draft says program eligibility is women aged 18 to 57.
+  - If survey selection depended on household traits, "surveyed" is not random, and the corrections would not apply as stated.
+- Whether to apply Chandrasekhar and Lewis's degree correction, as BCDJ did, or to compare against the surveyed-only file only.
 - How sensitive results are to the fixed distance of 10.
-- Which of the literature claims here, marked as search-summary only, hold up when the papers are read in full.
-- How the paper text was obtained: I extracted text from `diffusion_microfinance.pdf` with a script that drops spacing, so exact wording and page references are not verified.
+- Whether to keep both the combined layer and the 12 channels, and whether the neighbor features should be built per channel (see "Combined layer versus separate channels").
+- Whether a data release with the census GPS coordinates exists, which would allow geographic neighbors.
 
-## What I learned from the paper (BCDJ PDF in the folder, text extracted by script)
+## What I learned from the papers
 
-- Ties were symmetrized: two households are neighbors if at least one mentions the other in response to any network question. Direction is lost.
-- Only about 50% of households answered the network questions. A census covered all households, including roofing and amenities (and GPS coordinates, which are not in the files used here).
-- The 43 villages are those where BSS introduced the program; 32 other villages in the survey had no program in the study window.
-- Leaders are chosen by BSS (teachers, self-help-group leaders and so on), about 12% of households, taking up at about 25% against 18.5% overall.
-- The authors applied Chandrasekhar and Lewis's analytic corrections for key network statistics under random sampling.
-- The network data cover thirteen dimensions of relationship.
+From BCDJ Science (2013) and its supplement (read online):
+- The network is the union of 12 relationship questions, at the household level: two households are linked if any members are linked on any question. Self-loops are removed (supplement p. 3). Our combined layer is this network.
+- About 46% of households per village were surveyed. Average degree is computed from surveyed households only (supplement p. 5).
+- Leaders: about 12% of households; about a quarter of leaders take up (supplement p. 4).
+- Leaders' diffusion and communication centrality predict village take-up. Leaders' degree does not (Table 3).
+- Diffusion centrality is DC = Σ_{t=1..T} (qg)^t·1, with q = 1/first eigenvalue and T = the number of trimesters (about 6.6) (Eq. 5).
+- Participants pass information more than non-participants (qP = 0.35 against qN = 0.05). There is no endorsement effect (Table 1).
+- GPS was collected but is not used.
+
+From the BCDJ NBER draft (the folder PDF, text extracted by script):
+- Ties are symmetrized: "at least one of them mentions the other" (§2.3, p. 8).
+- The analysis focuses on the 43 villages where BSS introduced the program.
+- The authors applied Chandrasekhar and Lewis's analytic corrections (§2.3, p. 9).
+- It speaks of thirteen dimensions and has no diffusion centrality. Its estimates differ from the published version.
 
 ## References
 
-Papers read in part (text extracted by script):
-- Banerjee, A., Chandrasekhar, A. G., Duflo, E., Jackson, M. O. (2013). The Diffusion of Microfinance. Science 341. File: `final_project/diffusion_microfinance.pdf` (working-paper version). Also `datav4.0/README.pdf`.
+Every paper below was read. The access level is given for each; the full notes are in `literature_notes.md`.
 
-Papers known only from search summaries (verify before citing):
-- Roberts et al. (2017), first author's initials not verified. Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. Ecography 40(8): 913-929.
-- Josse, J., Chen, J. M., Prost, N., Varoquaux, G., Scornet, E. On the consistency of supervised learning with missing values. arXiv 1902.06931; Statistical Papers (2024).
-- Groenwold, R. H. H., White, I. R., Donders, A. R. T., Carpenter, J. R., Altman, D. G., Moons, K. G. M. (2012). Missing covariate data in clinical research: when and when not to use the missing-indicator method for analysis. CMAJ 184(11). https://www.cmaj.ca/content/184/11/1265
-- Chandrasekhar, A. G., Lewis, R. Econometrics of Sampled Networks. Working paper. https://stanford.edu/~arungc/CL.pdf
-- Beaman, L., BenYishay, A., Magruder, J., Mobarak, A. M. (2021). Can Network Theory-Based Targeting Increase Technology Adoption? American Economic Review 111(6).
-- Shalizi, C. R., Thomas, A. C. (2011). Homophily and Contagion Are Generically Confounded in Observational Social Network Studies. Sociological Methods & Research 40(2).
-- Jackson, M. O., Rodriguez-Barraquer, T., Tan, X. (2012). Social Capital and Social Quilts: Network Patterns of Favor Exchange. American Economic Review 102(5).
-- "Lasso with categorical predictors", escholarship.org/content/qt40b200z6 (authors and year not verified).
+- Banerjee, A., Chandrasekhar, A. G., Duflo, E., Jackson, M. O. (2012). The Diffusion of Microfinance. NBER Working Paper 17743. Full text; this is the folder file `final_project/diffusion_microfinance.pdf`.
+- Banerjee, A., Chandrasekhar, A. G., Duflo, E., Jackson, M. O. (2013). The Diffusion of Microfinance. Science 341, 1236498, and Supplementary Materials. Full text: https://web.stanford.edu/~jacksonm/Banerjee-Chandrasekhar-Duflo-Jackson-DiffusionOfMicrofinance-Science-2013.pdf
+- Banerjee, A., Chandrasekhar, A. G., Duflo, E., Jackson, M. O. (2019). Using Gossips to Spread Information: Theory and Evidence from Two Randomized Controlled Trials. Review of Economic Studies. Full text: https://stanford.edu/~arungc/BCDJ_gossip.pdf
+- Beaman, L., BenYishay, A., Magruder, J., Mobarak, A. M. (2021). Can Network Theory-Based Targeting Increase Technology Adoption? American Economic Review 111(6). Full text of the authors' January 2021 version: https://faculty.wcas.northwestern.edu/lab823/BBMM_Jan2021.pdf
+- Centola, D. (2010). The Spread of Behavior in an Online Social Network Experiment. Science 329: 1194–1197. Full text.
+- Chandrasekhar, A. G., Chaudhary, V., Golub, B., Jackson, M. O. (2024, revised 2025). Multiplexing in Networks and Diffusion. arXiv 2412.11957; also PNAS. Full text: https://arxiv.org/abs/2412.11957
+- Chandrasekhar, A. G., Lewis, R. Econometrics of Sampled Networks. Working paper, version of 21 November 2016. Full text: https://stanford.edu/~arungc/CL.pdf
+- DeFord, D. R., Pauls, S. D. (2017). A new framework for dynamical models on multiplex networks. arXiv 1507.00695. Full text: https://arxiv.org/abs/1507.00695
+- Groenwold, R. H. H., White, I. R., Donders, A. R. T., Carpenter, J. R., Altman, D. G., Moons, K. G. M. (2012). Missing covariate data in clinical research: when and when not to use the missing-indicator method for analysis. CMAJ 184(11): 1265. Full text, read through a summarizing web tool: https://pmc.ncbi.nlm.nih.gov/articles/PMC3414599/
+- Huang, Y., Montoya, A. (2020). Lack of Robustness of Lasso and Group Lasso with Categorical Predictors: Impact of Coding Strategy on Variable Selection and Prediction. UCLA Library Prize for Undergraduate Research (not peer-reviewed). Full text: https://escholarship.org/uc/item/40b200z6
+- Josse, J., Chen, J. M., Prost, N., Varoquaux, G., Scornet, E. On the consistency of supervised learning with missing values. arXiv 1902.06931 (2024 revision); Statistical Papers (2024). Full text, read through a summarizing web tool.
+- Manski, C. F. (1993). Identification of Endogenous Social Effects: The Reflection Problem. Review of Economic Studies 60(3): 531–542. Only the 1991 working paper (SSRI WP 9127) and the published abstract were read.
+- McPherson, M., Smith-Lovin, L., Cook, J. M. (2001). Birds of a Feather: Homophily in Social Networks. Annual Review of Sociology 27: 415–444. Full text.
+- Roberts, D. R., Bahn, V., Ciuti, S., Boyce, M. S., Elith, J., Guillera-Arroita, G., Hauenstein, S., Lahoz-Monfort, J. J., Schröder, B., Thuiller, W., Warton, D. I., Wintle, B. A., Hartig, F., Dormann, C. F. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. Ecography 40(8): 913–929. doi 10.1111/ecog.02881. Abstract only (paywalled).
+- Shalizi, C. R., Thomas, A. C. (2011). Homophily and Contagion Are Generically Confounded in Observational Social Network Studies. Sociological Methods & Research 40(2): 211–239. Full text: https://arxiv.org/abs/1004.4704
+- Strobl, C., Boulesteix, A.-L., Kneib, T., Augustin, T., Zeileis, A. (2008). Conditional variable importance for random forests. BMC Bioinformatics 9: 307. Full text.
+- Yuan, M., Lin, Y. (2006). Model selection and estimation in regression with grouped variables. Journal of the Royal Statistical Society Series B 68(1): 49–67. Full text.
+- Zou, H., Hastie, T. (2005). Regularization and variable selection via the elastic net. Journal of the Royal Statistical Society Series B 67(2): 301–320. Full text of the authors' revised preprint.
+- Data: `datav4.0/README.pdf` (the data release README).
+
+Not read, and not used for any decision: Jackson, M. O., Rodriguez-Barraquer, T., Tan, X. (2012). Social Capital and Social Quilts: Network Patterns of Favor Exchange. American Economic Review 102(5). Known from a search summary only.
+
+The feature decisions are also summarized in a table: `feature_decisions_table.md` (CSV copy `feature_decisions_table.csv`; Notion page "Part 5b. Feature decisions table").
