@@ -20,12 +20,33 @@ An earlier version of this log called the folder PDF the 2013 paper and relied o
 - Non-leaders only (8,441 households, take-up 17.5%). Pros: matches the sample BCDJ analyze, so results are comparable with the paper; answers "who takes up after hearing through the network"; leader-based features stay well defined for every row. Cons: drops 12% of households.
 - All households (9,598, take-up 18.2%). Pros: more rows; lets a model learn the leader effect. Cons: the leader flag would likely dominate a penalized model and crowd out the network features; distance-to-leader features are degenerate for leaders (distance 0); direct contact and diffusion get blended.
 
-**What I decided.** Non-leader households in the 43 villages are the primary sample (8,441 rows). All households stays available as a filter on the `leader` column in `features_full.parquet`.
+**What I decided.** Non-leader households in the 43 villages (8,441 rows). All households stays available as a filter on the `leader` column in `features_full.parquet`.
+
+**Revised 2026-12-05.** Leaders are still excluded, but the main sample is now the *surveyed* non-leaders (3,800 rows), and all 8,441 non-leaders become the comparison file. See the next entry.
 
 **Basis.** BCDJ Science (2013) and its supplement.
 - **What it found:** leaders are "teachers, leaders of self-help groups, and shopkeepers," plus "doctors, pujaris/elders, or political/community/organization leaders" (supplement p. 3). "12% of households have a member designated as a leader" and "One quarter of leaders participate" (supplement p. 4). BCDJ's model treats leaders as the households that were informed first and studies how take-up spreads from them to everyone else.
 - **How this bears on the decision:** it supports it. Leaders are a different kind of household: chosen by the bank, told directly, and taking up at a different rate. So "which network features predict take-up after hearing through the network" is a question about non-leaders. Our numbers match: 12.1% of households are leaders, and leaders take up at 23.6%.
 - **No other literature was used.**
+
+### Main sample: surveyed non-leaders (decided 2026-12-05)
+
+**The problem.** All 8,441 non-leaders used to be the main sample. Unsurveyed households (55% of them) appear in the network only because surveyed households named them, so their positions are measured badly. Their mean combined degree is 4.1, against 14.4 for surveyed households, and all 455 households with no ties are unsurveyed. The `surveyed` flag can shift the level for these households, but in linear models it can't change how degree or centrality relate to take-up for them (see "Where network position is measured"). Their caste is also mostly unknown: 1,462 of the 1,472 UNKNOWN castes among non-leaders belong to unsurveyed households.
+
+**Options.**
+- **Keep all non-leaders as the main sample (8,441).** Pros: twice the rows; every household has an outcome. Cons: features for half the rows are artifacts of who was surveyed; results blend real network effects with survey design.
+- **Surveyed non-leaders as the main sample (3,800), all non-leaders as the comparison.** Pros: own ties, covariates and caste are measured for every row (caste UNKNOWN falls to 10 households); no household lacks a path to a leader in the combined layer. Cons: fewer than half the rows, and fewer than 100 households in some villages (34–143 per village), so held-out scores are noisier.
+- **Surveyed only, with positions recomputed on the surveyed-only subgraph.** Pros: no unsurveyed households anywhere. Cons: drops about half the ties and paths, so positions are distorted the other way.
+
+**What I decided.** Your decision: surveyed non-leaders are the main sample (`main_surveyed_nonleaders`, 3,800 rows, take-up 18.97%). Network positions are still measured on the whole village web, so unsurveyed households still count as contacts and paths. All non-leaders (`all_nonleaders`, 8,441) are the comparison file.
+
+**Basis.**
+- **Chandrasekhar and Lewis (2016 version):**
+  - Surveyed households' degree is measured without error ("there is no mismeasurement for d_i with i ∈ S", footnote 38, p. 33), and one fix for sampling bias is to "use only i ∈ S" (p. 14). That supports restricting the rows to surveyed households.
+  - "One is better off using the full sample … rather than restricting to just the sampled nodes" (p. 14). That supports keeping the whole web for measuring positions, which is what you chose.
+- **BCDJ Science supplement (p. 5):** "the average degree estimates are computed only using surveyed households." Supports using surveyed households where ties matter.
+- **Data README §3:** households for the detailed survey "were randomly sampled and stratified by religion and geographic sub-region." So surveyed households are a designed random sample within each village, not a self-selected group. This supports reading results on them as representative of non-leaders, up to the stratification.
+- **Note:** `surveyed` is now constant in the main sample. It stays in the file and is flagged in the dictionary; the models drop constant columns automatically.
 
 ### Which villages
 
@@ -67,7 +88,9 @@ An earlier version of this log called the folder PDF the 2013 paper and relied o
 - Measure positions only on the web among surveyed households. Pros: ties are measured consistently, with no survey artifact. Cons: unsurveyed households would have no position, so usable rows fall to about 3,800, and the graph is much thinner.
 - Both. Pros: shows how much the artifact matters. Cons: more files to track.
 
-**What I decided.** Whole village web, plus a survey-status flag (`surveyed`) as a feature, plus a surveyed-only comparison file. The comparison file contains the 3,800 surveyed households among the primary rows, with their positions still measured on the whole web (you chose this version over building a second network).
+**What I decided.** Whole village web, plus a survey-status flag (`surveyed`) as a feature, plus a surveyed-only comparison file. The comparison file contains the 3,800 surveyed households among the non-leader rows, with their positions still measured on the whole web (you chose this version over building a second network).
+
+**Revised 2026-12-05.** The surveyed-only file is now the main sample, and all non-leaders are the comparison (see "Main sample: surveyed non-leaders"). Positions are still measured on the whole web.
 
 **Basis.** Chandrasekhar and Lewis, "Econometrics of Sampled Networks" (working paper, version of 21 November 2016, full text).
 
@@ -172,6 +195,8 @@ Centola (2010), "The Spread of Behavior in an Online Social Network Experiment",
 
 **What I decided.** Simple counts and distances only: nearest-leader distance, a 0/1 flag for whether any leader can be reached, the number of leaders within 1, 2 and 3 steps (the number of distinct leader sources), and the share of a household's neighbors who are leaders. No diffusion centrality (78 columns across the 13 layers).
 
+**Revised 2026-12-05.** The nearest-leader distance and the reachable flag are replaced by four 0/1 categories (1 step, 2 steps, 3 or more steps, no path). That makes 8 columns per layer, 104 in total. See "Steps to the nearest leader as categories" below.
+
 **Basis.**
 
 Beaman et al. (2021) (full text, authors' version). Counting leader sources.
@@ -269,9 +294,47 @@ Strobl, Boulesteix, Kneib, Augustin and Zeileis (2008), "Conditional variable im
 
 No paper says never to include both.
 
+**Revised 2026-12-07.** Decided: the models no longer use the combined layer for own-position and leader features (see the next entry). The neighborhood features stay on the combined layer.
+
+### Model features use the 12 channels, not the combined layer (decided 2026-12-07)
+
+**The problem.** With both the combined layer and the 12 channels, the combined copy repeats information the channels already carry (combined degree R² 0.89 on its channel versions). The lasso then picks between copies more or less arbitrarily. More importantly for the question, a combined-layer feature can't say which *type* of tie predicts take-up, and the combined leader-distance bins are nearly constant in the main sample. The per-channel bins vary far more. Main sample, 3,800 households:
+
+- **Combined:** 86.5% at 1 step from a leader, 13.4% at 2, 5 households at 3+, none with no path.
+- **Visiting and socializing** (visit-go, visit-come, non-relatives): 65–67% at 1 step, under 0.3% no path.
+- **Money and goods** (borrow, lend, kerosene/rice): 52–61% at 1 step, 0.5–1.2% no path.
+- **Medical help:** 52% at 1 step, 4.4% no path.
+- **Advice and decisions** (give advice, help decision): 43–51% at 1 step, 6–10% no path.
+- **Relatives:** 37% at 1 step, 17% no path.
+- **Temple company:** 8% at 1 step, 86% no path. 66% of households name no temple tie at all.
+
+**Options.**
+- **Keep both** (251 features). Pros: no information lost. Cons: redundant copies; no answer on tie type; near-constant combined bins.
+- **Channels only for own-position and leader features; neighborhood unchanged** (235 features). Pros: every network column names a type of tie; less redundancy; leader bins with real variation. Cons: loses what only the union measures: overall connectivity, and the parts of combined clustering and leader distance the channels don't explain (R² 0.24 and 0.52).
+- **Channels only everywhere,** neighborhood features rebuilt per channel (11 × 12 = 132 columns). Pros: fully consistent. Cons: a data rebuild; many near-empty columns in sparse channels.
+
+**What I decided.** Your decision:
+- Own-position and leader features use the 12 channels only, keeping the four step bins per channel.
+- The neighborhood features keep "neighbor = tied on any channel" (your answer: keep as is).
+- The combined columns stay in the data files, identified by `layer == "combined"` together with group `own_position` or `leader_relation` in the dictionary (the 11 neighborhood features also carry layer = combined and are kept). The modelling code leaves them out (`MF_LAYERS=channels`; `MF_LAYERS=all` restores them).
+
+**Basis.**
+- **Chandrasekhar, Chaudhary, Golub and Jackson, "Multiplexing" (arXiv 2412.11957 v2).**
+  - Single layers outperform the union (Table 1: advice 6.410, p = 0.010, against the union's 1.110, p = 0.529).
+  - The union adds nothing once the layers are in (Table 3, marginal p = 0.884).
+  - **How this bears on the decision:** it **supports** dropping the union when the channels are kept.
+  - **Where the setting differs:** village level, seeds' diffusion centrality, a different sample and outcome.
+- **DeFord and Pauls (2017), §4, p. 25:** "analysis of the layers individually misses a fundamental property … the aggregate network has many fewer components."
+  - **How this bears on the decision:** it **partly contradicts** the decision. Single channels miss overall connectivity, which is part of why the channels explain combined clustering and leader distance only partly. The neighborhood features keep some union information.
+- **Zou and Hastie (2005), §1:** the lasso "tends to select only one variable from the group and does not care which one is selected."
+  - **How this bears on the decision:** it **supports** removing a partly redundant union-based copy (combined features have R² 0.24–0.89 on their channel versions) to make the selections easier to read. Correlation among channels remains, e.g. visit-go and visit-come.
+- **BCDJ Science supplement p. 3:** BCDJ use only the union.
+  - **How this bears on the decision:** it is **tangential**. Our results will no longer use BCDJ's exact network for position, so comparisons with their numbers are looser.
+- **The near-constant combined bins** above are our own data reason.
+
 ### How to code a household with no ties or no path to a leader
 
-**The problem.** In the primary sample, 455 households (5.4%) have no ties in the combined layer, and no path to any leader. In the combined layer these are the same 455 households. A distance cannot be computed for them.
+**The problem.** Among all non-leaders, 455 households (5.4%) have no ties in the combined layer, and no path to any leader. In the combined layer these are the same 455 households. A distance cannot be computed for them.
 
 **Options.**
 - Fixed large distance (10) plus a 0/1 reachable flag. Pros: simple; keeps every row; lets the penalty decide. Cons: 10 is arbitrary and distance becomes a jump.
@@ -290,6 +353,31 @@ How this bears on the decision: it **qualifies** it.
 - Many of our "no path" households may be cut off only because of sampling. All 455 with no ties are unsurveyed.
 - Inverse distance (no path = 0) is the coding this paper uses, and a natural robustness check against the fixed 10 (flagged).
 - In lasso, elastic net and ridge, the value 10 enters linearly, so its arbitrary size affects the fitted slope. The flag only partly offsets this.
+
+**Revised 2026-12-05.** Replaced for the leader distance by the categories in the next entry. Households with no ties still get 0 on the neighbor features, with `nbr_has_ties` = 0. Internally the distance matrix still codes "no path" as 10, which affects only `harmonic_closeness` (no path counts 0) and the within-k counts, where it is never counted.
+
+### Steps to the nearest leader as categories (decided 2026-12-05)
+
+**The problem.** Distance to the nearest leader was a number, with "no path" set to 10 plus a reachable flag. Two concerns: the 10 is arbitrary, and a number forces each extra step to have the same effect. In the main (surveyed) sample the steps look like this:
+
+| Layer | 1 step | 2 steps | 3 | 4 | 5–9 | No path |
+|---|---|---|---|---|---|---|
+| Combined | 3,287 | 508 | 5 | 0 | 0 | 0 |
+| Borrow money | 2,330 | 1,213 | 210 | 24 | 3 | 20 |
+| Medical help | 1,993 | 1,226 | 325 | 55 | 34 | 167 |
+| Temple company | 308 | 138 | 49 | 27 | 21 | 3,257 |
+
+**Options.**
+- **Keep the number plus the flag.** Pros: one slope per layer; fewest columns. On "no path" specifically, the flag's own coefficient already gives unreachable households a free level in linear models (the prediction is the flag coefficient plus 10 × the distance coefficient), and trees are unaffected by the value 10. Cons: forces equal effects per step.
+- **One 0/1 column per exact step count (1, 2, …, 9, none).** Pros: most flexible. Cons: many near-empty columns, e.g. temple company has 2, 2 and 1 households at 7, 8 and 9 steps; their coefficients are noise.
+- **Binned categories: 1, 2, 3 or more, no path.** Pros: no arbitrary number; lets 1 vs 2 vs 3+ steps differ; every bin has data in most layers. Cons: 4 columns per layer instead of 2, and the 3+ bin pools 3 to 9 steps.
+
+**What I decided.** Your decision: binned categories `leader_dist_1`, `leader_dist_2`, `leader_dist_3plus`, `leader_dist_none` for each of the 13 layers, in place of `nearest_leader_dist` and `leader_reachable`. One column per category, no reference category, the same as the other categorical features (see "Encoding category variables").
+
+**Basis.** No paper was used. The choice of bins follows the counts above. Notes:
+- In the main sample `net_comb_leader_dist_none` is constant (every surveyed household reaches a leader), so the models drop it.
+- `net_comb_leader_dist_1` and `net_comb_leader_dist_2` are almost exact complements in the main sample (correlation −0.994), since only 5 households are 3 or more steps away. The lasso will keep at most one of them.
+- `leaders_within1` > 0 exactly when `leader_dist_1` = 1 for non-leaders, so the two overlap by construction.
 
 ### How to handle village identity
 
@@ -399,7 +487,7 @@ With the individual-level covariates deferred, almost nothing needs numeric fill
 
 **Options.** Cap at the 99.5th percentile; leave raw; log transform. Pros and cons: capping is a standard fix but changes a few real values; raw leaves the data untouched but a few extremes can dominate; a log transform compresses smoothly but changes how the coefficient reads.
 
-**What I decided.** Cap at the 99.5th percentile: 8 rooms and 7 beds. This changes the values for a few dozen households (40 primary households are at the room cap, 38 at the bed cap).
+**What I decided.** Cap at the 99.5th percentile: 8 rooms and 7 beds. This changes the values for a few dozen households (40 non-leader households are at the room cap, 38 at the bed cap).
 
 **Basis.** No literature found; a data-cleaning choice.
 
@@ -585,7 +673,7 @@ How it is handled: nothing is dropped or filled in; the household number is simp
 - CSV only. Pros: opens anywhere (Excel, Sheets, Stata, a text editor); easy to share. Cons: loses column types, larger and slower, numbers stored as text.
 - Both for the modelling files. Pros: convenient for sharing and fast for Python. Cons: two copies to keep in sync (the notebooks write both together, and a check confirmed they match exactly).
 
-**What I decided.** Each modelling file (`primary_nonleaders_43`, `primary_surveyed_only`, `features_full`) is saved as both parquet and CSV. The intermediate files stay parquet only. The starting table is called the "base table" (`base_table.parquet`, notebook `01_load_base_table`), not "spine".
+**What I decided.** Each modelling file (`main_surveyed_nonleaders`, `all_nonleaders`, `features_full`; until 2026-12-05 `primary_nonleaders_43` and `primary_surveyed_only`) is saved as both parquet and CSV. The intermediate files stay parquet only. The starting table is called the "base table" (`base_table.parquet`, notebook `01_load_base_table`), not "spine".
 
 **Basis.** Your instructions. No literature used.
 
@@ -596,7 +684,7 @@ I made these choices inside your decisions; you have not confirmed them.
 - The neighbor features (averages and similarity) are measured on the combined layer only, not on each channel. Flagged in "Combined layer versus separate channels".
 - The neighbor averages are rooms, beds and private-electricity share. You chose the similarity attributes, not these.
 
-- Households with no ties get 0 for all neighbor-based features, with a flag `nbr_has_ties`. This flag is identical to the combined-layer reachability flag in the primary sample (correlation 1.0), because the same 455 households have no ties and no path to a leader.
+- Households with no ties get 0 for all neighbor-based features, with a flag `nbr_has_ties`. Among all non-leaders this flag is the exact opposite of the combined-layer `leader_dist_none` category, because the same 455 households have no ties and no path to a leader. In the main sample both are constant (no surveyed household lacks ties).
 - One household has a blank latrine value; it was set to UNKNOWN (1 household).
 - "Similar" on wealth proxies means the same roof type, the same electricity category, and the mean absolute difference in rooms and beds between a household and its neighbors.
 - Caste similarity is the share of neighbors with the same caste among neighbors whose caste is known, and is defined only when the household and at least one neighbor have a known caste (`nbr_caste_defined`).
@@ -605,8 +693,9 @@ I made these choices inside your decisions; you have not confirmed them.
 - Eigenvector centrality is the leading eigenvector scaled to a maximum of 1; in a village with unconnected parts it concentrates on the largest connected part.
 - The survey flag `surveyed` is a feature (part of your network-basis choice).
 - Religion is one 0/1 column per category.
-- The primary sample contains no column that is constant. The rarest are the UNKNOWN columns for latrine (1 household), electricity (3) and own/rent (5), and Christianity (8). They are kept, not dropped.
-- Final matrix: 225 feature columns for 8,441 rows (p/n about 0.027). Own position 104, relation to leaders 78, household covariates 24, neighborhood composition 11, caste 6, survey flags 2.
+- Four columns are constant in the main sample: `surveyed`, `net_comb_leader_dist_none`, `hh_latrine_UNKNOWN` and `nbr_has_ties`. They are kept in the file and flagged (`constant_in_main` in the dictionary); the models drop constant columns inside each training fold. Among all non-leaders no column is constant.
+- Final matrix: 251 feature columns. Main sample 3,800 rows (p/n about 0.066); comparison 8,441. Own position 104, relation to leaders 104, household covariates 24, neighborhood composition 11, caste 6, survey flags 2. Since 2026-12-07 the models use 235 of them: the 16 combined-layer own-position and leader columns are left out (own position 96, leader ties 96; p/n about 0.062).
+- The file names `main_surveyed_nonleaders` and `all_nonleaders` are mine.
 
 ## Suggested by the literature, for discussion (not decided)
 

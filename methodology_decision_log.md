@@ -131,24 +131,83 @@ What folds are (L3–4 pp. 5–6):
   - **How this bears on the decision:** it supports tuning on log loss.
 - **Probst, Wright and Boulesteix (2019), WIREs DMKD (quote via fetch tool; spot-check).** They recommend "the Brier score or the logarithmic loss" for evaluating forests (§2.1.4). This supports the same choice for the forest.
 
-### Which features each model sees (nested blocks)
+### Which network layers the models see (decided 2026-12-07)
 
-**The problem.** With every model on all 225 features, we can't tell whether the network adds anything beyond household covariates.
+**The problem.** Own-position and leader features existed for the combined layer and for each of the 12 channels. The combined layer is the union of the channels, so it repeats them. It also hides which type of tie predicts. In the main sample, its leader-distance bins barely vary: 86% of households are 1 step from a leader, 5 are 3+ steps away, and none has no path.
 
 **Options.**
-- **All 225 only.** Pros: simplest. Cons: can't measure what each feature group adds.
+- **Keep the combined layer and the channels** (251 features). Pros: nothing lost. Cons: redundant copies; the lasso picks between them arbitrarily; it can't say which type of tie matters.
+- **Channels only for own-position and leader features (235 features).** Pros: every network column names one type of tie or one type of tie to a leader; less redundancy; the per-channel leader bins vary much more than the combined ones. Cons: loses what only the combined layer captures: overall connectivity, plus combined clustering and leader distance, which the channels explain only partly (R² 0.24 and 0.52).
+- **Combined layer only.** Pros: fewest columns; BCDJ's own network. Cons: the opposite of what you asked; can't say which type of tie predicts.
+
+**What I decided.** Your decision:
+- Own-position and leader features use the 12 channels only.
+- The neighborhood features stay on "tied on any channel" (your answer: keep as is), because they describe who a household's contacts are, not a type of tie.
+- The combined columns stay in the data files. `MF_LAYERS=all` restores them, and that run is in `results/village_r1/`.
+
+**Basis.** Full entry in the data log, "Model features use the 12 channels, not the combined layer".
+- **Chandrasekhar, Chaudhary, Golub and Jackson, "Multiplexing" (arXiv 2412.11957 v2), Table 3:** the union adds nothing once the layers are in (marginal p = 0.884). **Supports.** Village level, a different sample and outcome.
+- **DeFord and Pauls (2017), §4, p. 25:** "analysis of the layers individually misses a fundamental property … the aggregate network has many fewer components." **Partly contradicts.** Single channels miss overall connectivity; the neighborhood features keep some of it.
+- **Zou and Hastie (2005), §1:** the lasso "tends to select only one variable from the group and does not care which one is selected." **Supports** removing a partly redundant copy.
+
+### Which features each model sees (all subsets of four blocks; revised 2026-12-07)
+
+**Revised 2026-12-07.** The four nested blocks B1–B4 are replaced by every non-empty subset of four parts. This is your decision: "look at the blocking … for all permutations", over all four blocks and both samples.
+
+The parts:
+- **C:** covariates, caste and survey flags (32 features)
+- **O:** own network position (96: 8 measures × 12 channels)
+- **L:** leader ties (96: 8 per channel, including the four step bins)
+- **N:** neighborhood (11)
+
+There are 15 subsets, from `C` to `C+O+L+N` (235 features). Every one of the 24 orders of adding the parts passes only through these 15 sets, so running the subsets covers all orders without fitting anything twice.
+
+**How the orders are summarized.** This is my fill-in.
+- The value of a feature set S is the drop in Brier score from the base rate: v(S) = Brier(base) − Brier(S), with v(empty) = 0.
+- In each order, a block's added value is the change in v when it enters.
+- Averaging that over the 24 orders gives each block's share. This is its Shapley value, and the four shares add up to v(C+O+L+N).
+- Notebook 06 also reports:
+  - each block's added value by position (added first, second, third or last)
+  - all 24 paths, in `order_paths_by_fold.csv`
+- Everything is computed fold by fold on the same held-out villages. The shares add up exactly within each fold. Averaged over folds of unequal size, they sum to the mean of the per-fold full-set values, not exactly to the pooled score.
+
+**Basis.**
+- **Mullainathan and Spiess (2017), p. 97:** "Similar predictions can be produced using very different variables." **Supports** valuing whole blocks rather than single variables, and not trusting one order.
+- **Covert, Lundberg and Lee (2020), "Understanding Global Feature Contributions With Additive Importance Measures," NeurIPS 33 (SAGE).**
+  - Read as the arXiv HTML version (2004.00668) through a fetch tool, verbatim through §5 only. Locations are section numbers; there are no page numbers.
+  - **Our value matches theirs.** They define predictive power as "the reduction in risk over the mean prediction" (§2.1).
+  - **Shapley values are unique and add up.** "Shapley values are the unique credit allocation scheme that satisfies a set of fairness axioms" (§3.1). Efficiency: they "sum to the total improvement over the empty set" (§3.1).
+  - **Refitting on every subset is a known approach, usually too costly.** "Shapley Net Effects proposed training linear models with every combination of features, which is similar to SAGE but often impractical due to the need for model retraining" (§4).
+  - **Leaving out one feature at a time fails with correlated features.** "two perfectly correlated features with significant predictive power would both be deemed unimportant by a feature ablation study" (§2.3).
+  - **How this bears on the decision:** it **supports** averaging over orders and refitting per subset.
+    - With only 4 blocks, refitting on all 15 subsets is affordable, so the "impractical" cost doesn't apply.
+    - Their version marginalizes features out of one model. Ours refits each model on each subset, which is closest to Shapley Net Effects in their related work (§4: "training linear models with every combination of features").
+    - **Where the setting differs:** their units are single features; ours are blocks.
+  - The paper does not argue for averaging over orders instead of using one order; that argument is ours. Its point is uniqueness under the axioms.
+- **The order matters for correlated blocks.** In the main sample, own position explains 68% of the variance of visit-go "leaders within 2 steps" (R² 0.68, channel features), and 32% on average across the 96 leader-tie columns. So whichever of the two is added second gets less credit in any single order.
+
+### Which features each model sees (nested blocks; superseded 2026-12-07)
+
+The entry below is kept for the record; it describes the B1–B4 runs in `results/village_r1/`.
+
+**The problem.** With every model on all 251 features, we can't tell whether the network adds anything beyond household covariates.
+
+**Options.**
+- **All 251 only.** Pros: simplest. Cons: can't measure what each feature group adds.
 - **Nested blocks:**
   - B1: household covariates, caste and survey flags (32 features)
   - B2: B1 plus own network position (136)
-  - B3: B2 plus leader relations (214)
-  - B4: B3 plus neighborhood, i.e. all features (225)
+  - B3: B2 plus leader relations (240)
+  - B4: B3 plus neighborhood, i.e. all features (251)
+
+  (Counts since 2026-12-05, when leader distance became four categories per layer; before that B3 had 214 and B4 225.)
 
   Pros: the change in score from block to block is what each group adds. Cons: 4 times the runs, and the order of blocks matters.
 - **Blocks plus layer variants** (combined layer only versus the 12 channels only). Pros: would inform the open combined-versus-channels question. Cons: about twice the runs.
 
 **What I decided.** Your decision: nested blocks.
 - Putting the two survey flags (`surveyed`, `caste_from_individual`) in B1 is my fill-in, not yet discussed. You said "covariates and caste only."
-- My reason: `surveyed` is needed from the start to absorb the survey artifact in degree.
+- My reason: `surveyed` is needed from the start to absorb the survey artifact in degree. In the main sample (surveyed households only) it is constant and dropped; it matters only in the comparison file.
 - Blocks are read from the `group` column of `processed/feature_dictionary.csv`, so they follow any change to the data.
 
 **Basis.**
@@ -158,9 +217,11 @@ What folds are (L3–4 pp. 5–6):
 
 ### Which samples
 
-**What I decided.** Your decision: the primary sample (8,441 non-leaders), plus a rerun on the 3,800 surveyed households as a check on the survey artifact (data log, "Read network features with the survey artifact in mind").
-- The surveyed file is a subset of the primary rows, so it reuses the primary outer folds and every comparison is on the same households.
-- `surveyed` is constant in that file, so it is dropped there automatically.
+**What I decided.** Your decision (revised 2026-12-05): the main sample is the 3,800 **surveyed** non-leaders (`main`), and all 8,441 non-leaders (`all_nonleaders`) are the comparison. Until then it was the other way round. The reasons are in the data log, entry "Main sample: surveyed non-leaders".
+- Both samples use the same outer folds. Folds are whole villages, balanced on the main sample's village take-up, and the fold table covers every non-leader, so each comparison is on the same held-out villages.
+- With household folds (`MF_SPLIT=household`), folds are drawn on the comparison file, which contains the main sample (my fill-in, not yet discussed).
+- `surveyed` is constant in the main sample, so it is dropped there automatically.
+- The earlier results are kept in `analysis/results/village_r1_old_primary/`.
 
 **Basis.** See the data log (Chandrasekhar and Lewis on sampled networks). No new literature.
 
@@ -202,7 +263,7 @@ What folds are (L3–4 pp. 5–6):
 - The formula, from the `hdm` source code (R/rlassologit.R):
   - λ0 = (c/2)·√n·Φ⁻¹(1 − γ/(2p)), with c = 1.1 and γ = 0.1/log n
   - λ = λ0/(2n), on glmnet's scale
-- On the full primary sample (n = 8,441, p = 225) this gives λ ≈ 0.0122, which is scikit-learn C ≈ 0.0097, and selects 21 features. Inside the outer training folds (about 6,750 rows) it is about 0.0136.
+- On the full main sample (n = 3,800, p = 247 after dropping the 4 constant columns) this gives λ ≈ 0.0181, which is scikit-learn C ≈ 0.0145, and selects 17 features. Inside the outer training folds (about 3,040 rows) it is about 0.020 and selects 11–16. (On the earlier main sample of all 8,441 non-leaders it was 0.0122, selecting 21.)
 - Notebook 02 checks our solver at this λ against scikit-learn's own solver: the largest coefficient difference is 8e-5, and the optimality-condition gap is 2e-7.
 - My fill-in: the refit uses a near-zero ridge (equivalent to scikit-learn C = 1e4) so that perfectly separating features cannot make it fail.
 
@@ -253,7 +314,7 @@ What folds are (L3–4 pp. 5–6):
 
 ### Elastic net
 
-**The problem.** Many features are near-copies (the combined layer is the union of the 12 channels; R² between versions is 0.5–0.9). The lasso tends to keep one of a correlated group and drop the rest. Elastic net mixes the lasso and ridge penalties so correlated features enter together.
+**The problem.** Many features are near-copies: related channels (visit-go and visit-come, borrow and lend money) and several measures of one channel. Until 2026-12-07 the combined layer was also included, the union of the 12 channels, with R² 0.5–0.9 on its channel versions. The lasso tends to keep one of a correlated group and drop the rest. Elastic net mixes the lasso and ridge penalties so correlated features enter together.
 
 **Options.**
 - **Choose the L1 share α and λ together by inner CV over a small α grid.** Pros: the data decide. Cons: more computation.
@@ -346,17 +407,22 @@ L5 p. 2 writes the ridge part unsquared; we use glmnet's squared form.
 **The problem.** A score means little on its own. We need reference points.
 
 **What I decided.** My fill-in, not yet discussed: two baselines.
-- The training-fold base rate (every household gets the training take-up rate). Its Brier score is about 0.175 × 0.825 ≈ 0.144.
-- A near-unpenalized logit on B1.
+- The training-fold base rate (every household gets the training take-up rate). Its Brier score is about 0.19 × 0.81 ≈ 0.154 in the main sample, and 0.175 × 0.825 ≈ 0.144 in the comparison file.
+- A near-unpenalized logit on B1, now on `C` (the same 32 features).
+- **A reference, not a model (added 2026-12-07): the village-mean oracle.**
+  - Every household gets its own village's actual take-up rate, computed on the full sample.
+  - It scores 0.1453 on main and 0.1380 on the comparison file.
+  - It shows how much of the Brier score is between-village variation. Our models can't use village identity: folds hold out whole villages, and no village-level features are included. They can use only the part of village differences that household features carry.
+  - It is plotted as a ceiling for village-level information, not a target.
 
 **What the base rate is.** It is the simplest possible prediction: every held-out household gets the same probability, equal to the share of households that took up microfinance in the training villages.
-- In each outer fold, about 34 villages are training data, and around 17.5% of their households took up. Every household in the 8–9 held-out villages is then predicted 0.175, whatever its features.
+- In each outer fold, about 34 villages are training data, and around 19% of their surveyed non-leader households took up. Every household in the 8–9 held-out villages is then predicted about 0.19, whatever its features. (The worked numbers below use the comparison file's 17.5%; the arithmetic is the same.)
 - It uses no information about the household. It is computed from training rows only, like every other model.
 - **Why its Brier score is about 0.144.** The Brier score averages (actual − predicted)².
   - The 17.5% who took up are each off by 1 − 0.175 = 0.825.
   - The 82.5% who did not are each off by 0.175.
   - So the score is 0.175 × 0.825² + 0.825 × 0.175² = 0.175 × 0.825 ≈ 0.144.
-- In the surveyed-only file, take-up is 19%, so the base rate scores about 0.154 there.
+- In the main sample, take-up is 19%, so the base rate scores about 0.19 × 0.81 ≈ 0.154.
 - A model that has learned something useful must score below it. The percentage improvement over it, (base − model) / base, is how "how much better than knowing nothing" is reported. For example, 0.1410 against 0.1445 is about 2.4%.
 - **Its AUC is not meaningful.** It ranks no one, because the prediction is identical within a fold, so its AUC should be 0.5. The pooled value (0.47) only reflects the rate differing slightly between folds.
 
@@ -367,7 +433,7 @@ L5 p. 2 writes the ridge part unsquared; we use glmnet's squared form.
 ### Standardizing and other steps inside the folds
 
 **What I decided.** This was decided at the data stage (README rule): features are standardized inside each training fold. This includes each inner fold, so no held-out row influences its own scaling.
-- My fill-in, not yet discussed: features that are constant in a training set are dropped there (for example `surveyed` in the surveyed-only file).
+- My fill-in, not yet discussed: features that are constant in a training set are dropped there. In the main sample these are `surveyed`, `hh_latrine_UNKNOWN` and `nbr_has_ties`. Before 2026-12-07, `net_comb_leader_dist_none` was also among them.
 - Trees use unscaled features.
 
 **Basis.**
@@ -397,17 +463,20 @@ L5 p. 2 writes the ridge part unsquared; we use glmnet's squared form.
 
 ### Which features matter (feature importance)
 
-**The problem.** After fitting, we want statements like "leader proximity matters more than rooms." Our features come in near-copies, the same measure on the combined layer and on 12 channels, and that breaks the usual tools:
+**The problem.** After fitting, we want statements like "leader proximity matters more than rooms." Our features come in near-copies (related channels, several measures of one channel, and until 2026-12-07 the combined layer next to its 12 channels), and that breaks the usual tools:
 - The lasso keeps one copy and drops the others, and which one it keeps can flip between samples.
 - Forest importance scores are spread across and inflated by correlated copies.
 
 **Options.**
-- **Block gains.** How much the held-out score improves when a whole block is added. Pros: comes free from the nested blocks; the copies don't matter because whole blocks enter at once. Cons: only block-level answers, which depend on the order of blocks.
+- **Block gains.** How much the held-out score improves when a whole block is added. Pros: comes free from the block runs (since 2026-12-07, averaged over all 24 orders); the copies don't matter because whole blocks enter at once. Cons: only block-level answers, which depend on the order of blocks unless averaged over orders.
 - **Selection frequency.** How often each feature, and each block, is kept across outer folds and repeats, or across many half-samples (stability selection). Pros: separates stable picks from coin-flips. Cons: says nothing about size; for one of a pair of copies, a low frequency can still mean the pair matters.
 - **Block permutation.** On held-out villages, shuffle a whole block at once and measure how much the score worsens. Pros: works for every model and avoids the near-copy inflation. Cons: more computation; it shows what the fitted model relies on, not what drives take-up.
 - **SHAP values by block** for the forest and boosting. Pros: per-household detail. Cons: splits credit among copies unless summed by block.
 
-**What I decided.** **FLAGGED**, at your request. Only block gains are built (notebook 06), because they follow directly from the nested blocks you chose. Nothing else is built until you decide.
+**What I decided.** **FLAGGED**, at your request.
+- Built so far: block values, now each block's added value averaged over all 24 orders (notebook 06, since 2026-12-07).
+- Also built: a descriptive selection-frequency table by channel for lasso (CV) and elastic net on the full set. It shows which channels' features are kept across the 5 outer folds.
+- Nothing else is built until you decide.
 
 **Basis.**
 - **Mullainathan and Spiess (2017), pp. 96–98.**
@@ -426,6 +495,30 @@ L5 p. 2 writes the ridge part unsquared; we use glmnet's squared form.
   - **How this bears on the decision:** it supports block permutation over per-feature importance.
 - **Not read:** SHAP papers. No paper was read on SHAP with correlated features.
 
+### Interpretation outputs: coefficients, permutation importance, SHAP, partial dependence (added 2026-12-07)
+
+**What was built (your choice of extras):** notebook 07 (`analysis/interpret.py`) refits every outer fold of the full set with that fold's tuned settings. The refits reproduce the saved held-out predictions to about 1e-16. From the refits it computes:
+- standardized coefficients (lasso CV, relaxed lasso, elastic net)
+- permutation importance, shuffling a whole block, channel or measure jointly on held-out villages, with 10 shuffles
+- boosting SHAP (LightGBM's built-in TreeSHAP)
+- partial dependence on one grid shared by all folds
+- an elastic-net learning curve
+
+Notebook 08 (`analysis/report.py`) writes every table and figure to `results/village_r1_channels/report/`, with `index.md` listing them.
+
+**How to read them:**
+- **Permutation importance measures how much the fitted full-set model leans on a group. It is not what the group adds to prediction.** Own position has permutation importance as large as neighborhood in the forest (+0.0022), yet its order-averaged added value is near zero. A model without it does as well, because other features substitute. For what a block adds, use the order-averaged values in `02_permutations`.
+- **A negative permutation importance** (for example the kerosene/rice and help-decision channels) means shuffling improved held-out predictions. What the model learned from that group does not carry over to new villages.
+- **SHAP describes the full-set boosting model.** That model predicts worse than boosting on covariates alone, so large SHAP values for network features partly reflect fitting noise.
+- **Coefficients are split across correlated features,** and a zero does not mean irrelevant. Nothing here is a causal effect.
+
+**Basis.**
+- **Strobl et al. (2008), §3:** plain permutation importance is "highly overestimated" for correlated predictors. **Supports** shuffling whole blocks and channels together rather than single features.
+- **Covert, Lundberg and Lee (2020), §2.3:** removing one of "two perfectly correlated features" makes both look unimportant. **Supports** reading importance at the group level, and alongside the order-averaged values.
+- **Zou and Hastie (2005), §1:** **qualifies** reading single coefficients.
+- **SHAP:** no paper on SHAP was read. LightGBM's implementation is used as is, and the additivity of the values is checked: they sum to the model's log-odds.
+- **Partial dependence and learning curve:** no paper used; these are standard descriptive tools. The partial-dependence grid shared across folds is my fill-in, after the review found per-fold grids could not be averaged.
+
 ### Solver for the penalized logits
 
 **The problem.** scikit-learn's only elastic-net logit solver (`saga`) took 2–10 seconds per fit here, and nested CV needs thousands of fits. Installing a faster package was blocked by the permissions in this session.
@@ -440,12 +533,34 @@ L5 p. 2 writes the ridge part unsquared; we use glmnet's squared form.
 
 ## Interpreting the results (for discussion, not decided)
 
-**What we found.** As last run (village folds, 1 repeat):
-- The best models are about 2.4% better than the base rate on the Brier score: 0.1410 against 0.1445.
-- Household covariates and caste give most of that.
-- Own network position adds about 0.001.
-- Leader relations add nothing.
-- In the surveyed-only file, the network blocks stop helping.
+**Results of the 2026-12-07 run** (channels only, all 15 feature sets, village folds, 1 repeat; independently verified: every score recomputed, set C reproduces the old B1 exactly, Shapley shares recomputed). Figures and tables: `analysis/results/village_r1_channels/report/` (see its `index.md`).
+- **Against the base rate (main, 0.1538):** covariates alone (C) give 0.1507–0.1516 for the six main models (1.4–2.0% better). The best full-set score is the random forest at 0.1507 (2.0%). The elastic net's full set (0.1510) is no better than its C (0.1509). The village-mean oracle is 0.1453, so the best model gets about a third of the way from the base rate to what knowing each village's rate would give.
+- **Each block's share, averaged over all 24 orders (main, drop in Brier):**
+  - Covariates: +0.0011 to +0.0016 in every main model.
+  - Neighborhood: +0.0005 to +0.0012, except boosting at +0.0002.
+  - Own position: −0.0004 to +0.0006. Only the forest is positive, and plug-in post-lasso is −0.0020.
+  - Leader ties: −0.0005 to 0.0000 in every model.
+  - Fold ranges straddle zero for O, L and N.
+- **On their own (main):** own position alone and leader ties alone score at or worse than the base rate. Neighborhood alone is nearly as good as covariates (elastic net 0.1512 against 0.1509), and the network blocks together (O+L+N) beat the base rate in 5/5 folds for the elastic net and the forest. But adding them to C gains nothing. The network information overlaps with what covariates already carry.
+- **Comparison sample (all 8,441 non-leaders, base 0.1444):** every block adds a little. Elastic net shares: C +0.0024, N +0.0012, L +0.0003, O +0.0002. The best full set is boosting at 0.1397 (3.3%).
+- **Relied on is not the same as needed.** Shuffling own position in the fitted full-set forest raises its Brier by 0.0022, as much as neighborhood. Yet the forest without own position does about as well. When own position is present, the model uses it, but other blocks substitute for it.
+- **Which ties the models use (descriptive):** visiting (visit-go, visit-come), give-advice, medical and non-relative channels carry the largest permutation importance. Kerosene/rice and help-decision are near zero or negative, meaning what the model learned from them does not carry over to new villages. Elastic-net coefficients: lower take-up for general caste, private electricity and contacts with private electricity or more beds. Higher take-up for SC households and for eigenvector centrality in the visiting channels.
+- **Ranking and lift:** AUC is about 0.58–0.61 pooled and 0.57–0.62 within villages, so the models rank households inside a village as well as across villages. Take-up among the top 20% of predictions is about 24–28%, against 19% overall (lift about 1.3–1.5).
+- **Learning curve:** on main the elastic net's gain levels off from about 2,300 training households, with C and the full set equal. On the comparison sample the full set gains more with size, and stays above C.
+- **Tuning grids are too narrow** (verification):
+  - Forest min_leaf = 20, the largest value, is chosen in 98% of fits, and mtry = 5, the smallest, in about half.
+  - Boosting picks the smallest num_leaves = 4 in most fits.
+  - The elastic net picks α = 0.1, the most ridge-like value, in 70–84% of fits.
+  - Lasso 1-SE keeps nothing in 63/75 main fits, so it is effectively the base rate.
+  - Widening these grids is flagged for your decision. It could change the tree models' scores slightly.
+
+**The earlier 2026-12-05 run** (combined layer included, nested blocks B1–B4, `results/village_r1/`), kept for the record:
+
+**What we found.** As last run (village folds, 1 repeat; main sample = surveyed non-leaders since 2026-12-05):
+- The base rate scores 0.1538. The best model on all features (B4) is the random forest at 0.1503, about 2.3% better. With household covariates and caste only (B1), the best models already score 0.1507–0.1509, about 2.0% better.
+- So in the main sample the network blocks add almost nothing. For the penalized logits they make the score slightly *worse*: lasso (CV) goes from 0.1509 at B1 to 0.1523 at B4, plug-in post-lasso from 0.1512 to 0.1547 (worse than the base rate). Only the forest and boosting gain from the neighborhood block (B3→B4 better in 4 of 5 folds), and only the forest ends below its B1 score.
+- In the comparison file (all non-leaders) the network still helps a little, as before: about 0.0003–0.0009 from own position (B1→B2), better in 3–5 of 5 folds.
+- A caveat when comparing with the earlier run: the B1 scores moved by about 0.001 between runs (e.g. elastic net in the surveyed households 0.1522 → 0.1509) although B1 features did not change. Only the fold assignment changed (now balanced on the surveyed households' take-up). That is as large as any network gain, which is why the repeats check below matters.
 
 **Is this a problem for the project?** The literature treats weak individual-level predictability as a finding in its own right, provided the design is careful and the comparison is against a stated baseline. Possible framings, with sources (quotes and pages in `methods_literature_notes.md`):
 - **Microcredit take-up is known to be hard to predict.**
@@ -455,10 +570,10 @@ L5 p. 2 writes the ridge part unsquared; we use glmnet's squared form.
     - Mexico: "we fail to predict loan take-up in our data (the adjusted R2 is only 4.1 percent in the entire endline)" (Angelucci, Karlan and Zinman 2015, p. 161).
     - Morocco: pseudo R² 0.15–0.28 for a borrowing score, with take-up only 17% among "high probability" households against 13% overall. This "underscores how difficult it is to predict who will take up microcredit" (Crépon et al. 2015, p. 126).
     - Ethiopia is a partial counterpoint: "a number of variables are very strong predictors of borrowing" (Tarozzi et al. 2015, p. 69), though no R² is given.
-  - Our 2.4% is out-of-sample on new villages, which is stricter than Mexico's in-sample 4.1%.
+  - Our 2.3% (main sample; 2.8% on all non-leaders) is out-of-sample on new villages, which is stricter than Mexico's in-sample 4.1%.
 - **Rich data and flexible methods often barely beat a simple benchmark.**
   - Salganik et al. (2020): "only slightly better than those from a simple benchmark model."
-  - Their metric for binary outcomes is our improvement over the base rate (about 0.05 for them, against about 0.024 for us).
+  - Their metric for binary outcomes is our improvement over the base rate (about 0.05 for them, against about 0.023 for us).
   - Lundberg et al. (2024): when model class barely matters, the limit is likely "irreducible error," which "cannot be reduced by a new learning procedure."
 - **Network position predicts aggregates better than individuals.**
   - BCDJ's own predictive results are village-level (Table 3, R² 0.41–0.53 for village take-up), and they find "no 'endorsement' effects."
@@ -470,7 +585,7 @@ L5 p. 2 writes the ridge part unsquared; we use glmnet's squared form.
 
 **Checks to run before concluding** (not run yet):
 - household-level folds (`MF_SPLIT=household`), to see whether the network signal is village-level
-- repeats (`MF_REPEATS=5`), to see whether the 0.001 network gain survives other village groupings
+- repeats (`MF_REPEATS=5`), to see whether differences of about 0.001 survive other village groupings (the fold change alone moved B1 scores by that much)
 
 ## Assumptions
 
@@ -502,7 +617,9 @@ L5 p. 2 writes the ridge part unsquared; we use glmnet's squared form.
 
 ## Small details I filled in, for your review
 
-- Survey flags in B1.
+- Survey flags in B1, now in block C.
+- Summarizing the 24 orders by each block's average added value (Shapley value), computed per fold.
+- The village-mean oracle as a reference line.
 - **Evaluation defaults** (while flagged): nested CV, with 5 outer and 5 inner folds of villages; folds balanced on village take-up; 1 repeat; seed 20261203; outer folds shared across models and samples.
 - Log loss for inner tuning of the forest and boosting, and probabilities clipped to [1e-6, 1 − 1e-6] in log loss.
 - **Lasso path:** 30 λ values over a 1000-fold range.
@@ -511,7 +628,7 @@ L5 p. 2 writes the ridge part unsquared; we use glmnet's squared form.
 - **Elastic net:** α grid {0.1, 0.5, 0.9, 0.95, 1}.
 - **Forest:** mtry {5, 8, 15, 30, 60}; minimum leaf {1, 5, 20}; 250 trees in tuning, 500 in the final forest.
 - **Boosting:** LightGBM; learning rate 0.05; num_leaves {4, 8, 16, 32}; early stopping after 100 rounds; the median best iteration; subsampling 0.8.
-- **Baselines:** base rate, and a near-unpenalized logit on B1.
+- **Baselines:** base rate, and a near-unpenalized logit on C (B1 before 2026-12-07).
 - **Comparison:** the headline score uses pooled out-of-fold predictions; fold differences are descriptive only.
 - Constant columns are dropped inside training sets.
 - **Solver:** our own L-BFGS-B, because the faster package could not be installed.
@@ -544,6 +661,7 @@ Course notes, all in `lecture notes/`: Lectures 3–4 (Lasso and variations), Le
 - Probst, P., Wright, M. N., Boulesteix, A.-L. (2019). Hyperparameters and tuning strategies for random forest. WIREs Data Mining and Knowledge Discovery 9(3): e1301. arXiv 1804.03515, read through a fetch tool.
 - Roberts, D. R. et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. Ecography 40(8): 913–929. Abstract only.
 - Varma, S., Simon, R. (2006). Bias in error estimation when using cross-validation for model selection. BMC Bioinformatics 7: 91. Full text, quotes through a fetch tool.
+- Covert, I., Lundberg, S., Lee, S.-I. (2020). Understanding Global Feature Contributions With Additive Importance Measures. NeurIPS 33. arXiv 2004.00668, read as the arXiv HTML through a fetch tool (verbatim through §5).
 - Zou, H. (2006). The adaptive lasso and its oracle properties. JASA 101(476): 1418–1429. Full text.
 - Angelucci, M., Karlan, D., Zinman, J. (2015). Microcredit Impacts: Evidence from a Randomized Microcredit Program Placement Experiment by Compartamos Banco. AEJ: Applied 7(1): 151–182. Full text, published version.
 - Crépon, B., Devoto, F., Duflo, E., Parienté, W. (2015). Estimating the Impact of Microcredit on Those Who Take It Up: Evidence from a Randomized Experiment in Morocco. AEJ: Applied 7(1): 123–150. Full text, published version and online appendix.
@@ -561,4 +679,4 @@ Course notes, all in `lecture notes/`: Lectures 3–4 (Lasso and variations), Le
 - Salganik, M. J. et al. (2020). Measuring the predictability of life outcomes with a scientific mass collaboration. PNAS 117(15): 8398–8403. Full text.
 - Also cited from the data log: Strobl et al. (2008); Zou and Hastie (2005).
 
-Not read: Malley et al. (2012), probability machines (blocked); Hand (2009) on AUC; any SHAP paper.
+Not read: Malley et al. (2012), probability machines (blocked); Hand (2009) on AUC; any paper on SHAP values for single predictions.

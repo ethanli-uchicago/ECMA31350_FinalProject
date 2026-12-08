@@ -1,0 +1,5 @@
+block,mean |sum of SHAP|
+own position,0.1577427621905378
+neighborhood,0.15163890856609796
+covariates,0.1001374811663311
+leader ties,0.07001164492702122

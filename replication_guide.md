@@ -5,8 +5,10 @@ This guide explains, step by step, how to rebuild our modelling dataset starting
 The code shown here is the code in `notebooks/helpers.py` and notebooks `01`–`04`, lightly trimmed for reading. The reasons behind each choice, with the literature, are in `data_treatment_decision_log.md`; this guide refers to it as "the log".
 
 **What you end with:**
-- `primary_nonleaders_43`: 8,441 non-leader households in BCDJ's 43 villages, the outcome `MF` (take-up rate 17.50%) and 225 features.
-- `primary_surveyed_only`: the 3,800 of those households that were surveyed (a comparison file).
+- `main_surveyed_nonleaders`: **the main sample.** 3,800 surveyed non-leader households in BCDJ's 43 villages, the outcome `MF` (take-up rate 18.97%) and 251 features. Network positions are measured on the whole village web.
+- `all_nonleaders`: all 8,441 non-leader households, surveyed or not (take-up 17.50%), the comparison file.
+
+(Until 2026-12-05 the main file was all non-leaders, `primary_nonleaders_43`, and the surveyed file was the comparison; leader distance was a number. See the log entries "Main sample: surveyed non-leaders" and "Steps to the nearest leader as categories".)
 - `features_full`: all 9,598 households in the 43 villages, leaders included.
 - `feature_dictionary.csv`: one row per feature, with its group, network layer, source and treatment.
 
@@ -234,14 +236,15 @@ assert looks_like_takeup == []
 ### 2.4 Samples and save
 | Sample | Households | Take-up | Share surveyed |
 |---|---|---|---|
-| **Primary: non-leaders, 43 villages** | 8,441 | 0.1750 | 0.450 |
+| **Main: surveyed non-leaders** | 3,800 | 0.1897 | 1.000 |
+| All non-leaders (comparison file) | 8,441 | 0.1750 | 0.450 |
 | All households | 9,598 | 0.1823 | 0.460 |
 | Leaders only | 1,157 | 0.2360 | 0.531 |
-| Primary and surveyed (comparison file) | 3,800 | 0.1897 | 1.000 |
 
-- Every household has a take-up value, surveyed or not. In the primary sample, take-up is 16.3% among unsurveyed households and 19.0% among surveyed ones.
+- Every household has a take-up value, surveyed or not. Among non-leaders, take-up is 16.3% for unsurveyed households and 19.0% for surveyed ones.
 - Saved as `processed/base_table.parquet`: 9,598 rows, 20 columns.
-- **Why leaders are excluded from the primary sample:** BSS approached leaders first, so their take-up comes about differently. This follows BCDJ's non-leader take-up rate. See the log.
+- **Why leaders are excluded:** BSS approached leaders first, so their take-up comes about differently. This follows BCDJ's non-leader take-up rate. See the log.
+- **Why the main sample is surveyed households only:** unsurveyed households appear in the network only because others named them, so their positions are measured badly (Part 5.4) and their caste is mostly unknown. The surveyed households were randomly sampled within each village, stratified by religion and sub-region (data README §3). The sample is chosen in notebook 04.
 
 ## Part 3. Network features (notebook 02)
 
@@ -262,7 +265,7 @@ def load_adj(layer, v, n):
 
 All 13 layers pass in all 43 villages.
 
-**Check: the combined layer is the union of the 12 channels.** BCDJ's supplement (p. 3) says the network is the union of the relationship questions. We confirmed that `allVillageRelationships` equals "tied on at least one channel" for every pair, in every village. There are 44,367 combined ties and 0 differing cells. The check is recorded in the log; it is not an assertion in the notebooks.
+**Check: the combined layer is the union of the 12 channels.** BCDJ's supplement (p. 3) says the network is the union of the relationship questions. We confirmed that `allVillageRelationships` equals "tied on at least one channel" for every pair, in every village. There are 44,367 combined ties and 0 differing cells. Notebook 02 asserts this.
 
 ```python
 for v, g in base_table.groupby("village"):
@@ -287,7 +290,7 @@ def dist_matrix(a):
 - Households with no path come back as infinity, and we recode infinity as 10.
 - `d[i, j]` is then the number of steps from i to j: 0 for a household itself, 1 for a direct tie, 10 if j can't be reached.
 
-**Why 10:** every real distance in these villages is below 10. The reachable flag (3.4) carries the "no path" information separately. Other codings were considered in the log.
+**Why 10:** every real distance in these villages is below 10. The 10 never enters the data as a number: harmonic closeness counts it as 0, the within-k counts never reach it, and the leader distance is turned into categories (3.4). Other codings were considered in the log.
 
 ### 3.3 Own network position: 8 measures per layer
 ```python
@@ -337,8 +340,10 @@ def own_position(a, d, prefix):
   - The denominator is degree × (degree − 1) / 2.
   - It is 0 when the household has fewer than 2 ties.
 
-### 3.4 Relation to leaders: 6 measures per layer
+### 3.4 Relation to leaders: 8 columns per layer
 ```python
+LEADER_DIST_BINS = ["1", "2", "3plus", "none"]
+
 def leader_relations(a, d, leader, prefix):
     n = len(a); deg = a.sum(1)
     is_leader = leader[None, :] == 1                # column j is a leader
@@ -346,8 +351,10 @@ def leader_relations(a, d, leader, prefix):
     np.fill_diagonal(dl, np.inf)                    # a leader is not its own nearest leader
     nearest = np.where(dl.min(1) < UNREACHABLE, dl.min(1), UNREACHABLE)
     return {
-        f"{prefix}_nearest_leader_dist": nearest,
-        f"{prefix}_leader_reachable":    (nearest < UNREACHABLE).astype(int),
+        f"{prefix}_leader_dist_1":       (nearest == 1).astype(int),
+        f"{prefix}_leader_dist_2":       (nearest == 2).astype(int),
+        f"{prefix}_leader_dist_3plus":   ((nearest >= 3) & (nearest < UNREACHABLE)).astype(int),
+        f"{prefix}_leader_dist_none":    (nearest == UNREACHABLE).astype(int),
         f"{prefix}_leaders_within1":     ((d == 1) & is_leader).sum(1),
         f"{prefix}_leaders_within2":     ((d >= 1) & (d <= 2) & is_leader).sum(1),
         f"{prefix}_leaders_within3":     ((d >= 1) & (d <= 3) & is_leader).sum(1),
@@ -356,11 +363,11 @@ def leader_relations(a, d, leader, prefix):
 ```
 
 **What each line computes:**
-- **nearest_leader_dist** = the steps to the closest leader.
-  - Non-leader columns are blanked out of the distance matrix, then the row minimum is taken.
+- **Steps to the nearest leader, as four 0/1 categories:** `leader_dist_1`, `leader_dist_2`, `leader_dist_3plus` (3 to 9 steps), `leader_dist_none` (no path). Exactly one of the four is 1 for every household.
+  - First the steps are found: non-leader columns are blanked out of the distance matrix, then the row minimum is taken.
   - The diagonal is blanked so that leaders are measured to the nearest *other* leader.
-  - No path gives 10.
-- **leader_reachable**: 1 if any leader can be reached, else 0.
+  - No path gives the internal code 10, which becomes the `none` category.
+  - **Why categories, not a number** (decision 2026-12-05): no arbitrary 10 enters the data, and 1 vs 2 vs 3+ steps can differ. Exact step counts would leave near-empty columns, e.g. 2, 2 and 1 surveyed households at 7, 8 and 9 steps on the temple layer. One column per category, no reference category, as for the other categorical features.
 - **leaders_within1/2/3** = the number of distinct leaders within 1, 2 or 3 steps.
   - `d >= 1` excludes the household itself (*fill-in*).
   - This counts repeated exposure through several sources (Beaman et al. 2021).
@@ -381,8 +388,10 @@ assert np.allclose(o["o_harmonic_closeness"][0], (1 + 1/2 + 1/3) / 4)   # 0.458
 assert np.allclose(o["o_betweenness"][1], 1/3)       # on 2 of the 6 pairs among the others
 assert np.allclose(o["o_degree"], [1, 2, 2, 1, 0])
 assert np.allclose(o["o_reach2"], [2, 3, 3, 2, 0])
-assert f["x_nearest_leader_dist"].tolist() == [10, 1, 2, 3, 10]   # leader has no other leader
-assert f["x_leader_reachable"].tolist() == [0, 1, 1, 1, 0]
+assert f["x_leader_dist_1"].tolist()     == [0, 1, 0, 0, 0]
+assert f["x_leader_dist_2"].tolist()     == [0, 0, 1, 0, 0]
+assert f["x_leader_dist_3plus"].tolist() == [0, 0, 0, 1, 0]
+assert f["x_leader_dist_none"].tolist()  == [1, 0, 0, 0, 1]   # the leader has no other leader; 4 is isolated
 assert [f[f"x_leaders_within{k}"][3] for k in (1, 2, 3)] == [0, 0, 1]
 assert np.allclose(f["x_leader_share_nbrs"], [0, 0.5, 0, 0, 0])
 ```
@@ -402,14 +411,14 @@ for v, g in hh.groupby("village"):
         cols.update(own_position(a, d, f"net_{tag}"))
         cols.update(leader_relations(a, d, leader, f"net_{tag}"))
     frames.append(pd.DataFrame(cols))
-net = pd.concat(frames, ignore_index=True)       # 9,598 rows x 184 columns
+net = pd.concat(frames, ignore_index=True)       # 9,598 rows x 210 columns
 ```
 
 **How it works:**
 - For each village, the households are sorted into matrix order. The leader vector then lines up with the matrix rows.
-- For each of the 13 layers, it loads the matrix, computes distances and adds 14 columns: 8 position measures and 6 leader measures.
-- The result is 13 × 14 = 182 features, plus the 2 ID columns.
-- Column names follow `net_{layer}_{measure}`, for example `net_comb_degree` or `net_visitgo_nearest_leader_dist`.
+- For each of the 13 layers, it loads the matrix, computes distances and adds 16 columns: 8 position measures and 8 leader columns.
+- The result is 13 × 16 = 208 features, plus the 2 ID columns.
+- Column names follow `net_{layer}_{measure}`, for example `net_comb_degree` or `net_visitgo_leader_dist_2`.
 - The whole village web is used, including households that were only named by others and never surveyed. That is the reason for the survey flag in Part 5.
 - **No feature uses anyone's take-up.**
 - Run time is about 30 seconds.
@@ -537,7 +546,7 @@ assert len(df) == len(base_table) and not df[key].duplicated().any()
 **How it works:**
 - The three tables are joined on `(village, hhid)`. This is an ID join; all the row-order work happened in Part 2.
 - The census survey flag `hhSurveyed` becomes the feature `surveyed`.
-- **Why `surveyed` is a feature:** unsurveyed households only appear because others named them, so their degree is mechanically low (4.1 against 14.4 in the primary sample). The flag lets models tell a "named only" household apart from one that is genuinely poorly connected.
+- **Why `surveyed` is a feature:** unsurveyed households only appear because others named them, so their degree is mechanically low (4.1 against 14.4 among all non-leaders). The flag lets models tell a "named only" household apart from one that is genuinely poorly connected. It matters in the comparison file; in the main sample it is constant.
 
 ### 5.2 Neighborhood composition: 11 features, combined layer
 **What these measure:** what a household's network contacts look like, and how similar the contacts are to the household. These are network neighbors, not geographic ones; GPS is not in the release. *Fill-in:* we use the combined layer only.
@@ -601,14 +610,14 @@ df = df.merge(nbr, on=key)
 ### 5.3 Feature dictionary
 ```python
 ids = ["village", "hhid", "adjmatrix_key", "MF", "leader"]
-feat = [c for c in df.columns if c not in ids]            # 225 features
-LEADER_STATS = ("nearest_leader_dist", "leader_reachable", "leaders_within", "leader_share_nbrs")
+feat = [c for c in df.columns if c not in ids]            # 251 features
+LEADER_STATS = ("leader_dist_", "leaders_within", "leader_share_nbrs")
 def describe(c):
     if c.startswith("net_"):
         _, layer, stat = c.split("_", 2)
         grp = "leader_relation" if stat.startswith(LEADER_STATS) else "own_position"
         return grp, ("combined" if layer == "comb" else layer), "network adjacency (household version)", \
-               "whole village web; no path to leader -> distance 10 + reachable flag"
+               "whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none"
     if c.startswith("nbr_"):     return "neighborhood", "combined", "network + household covariates", "..."
     if c == "surveyed":          return "survey_flag", "", "household_characteristics.dta", "hhSurveyed"
     if c == "caste_from_individual": return "survey_flag", "", "individual_characteristics.dta", "..."
@@ -622,53 +631,60 @@ fd = pd.DataFrame([(c, *describe(c)) for c in feat], columns=["feature", "group"
 | Group | Features |
 |---|---|
 | own_position | 104 (8 × 13 layers) |
-| leader_relation | 78 (6 × 13) |
+| leader_relation | 104 (8 × 13) |
 | hh_covariates | 24 |
 | neighborhood | 11 |
 | caste | 6 |
 | survey_flag | 2 |
-| **Total** | **225** |
+| **Total** | **251** |
 
 The analysis builds its feature blocks from this file's `group` column.
 
 ### 5.4 Final checks
 ```python
-prim = df[df.leader == 0].copy()
-assert prim.village.nunique() == 43
+allnl = df[df.leader == 0].copy()               # comparison file: all non-leaders
+main = allnl[allnl.surveyed == 1].copy()         # main sample: surveyed non-leaders
+assert main.village.nunique() == 43 and allnl.village.nunique() == 43
 assert not df[feat].isna().any().any()                                    # no missing values anywhere
 banned = ("ind_", "vil_", "peer_")
 assert not any(c.startswith(banned) or "diffcent" in c for c in feat)     # excluded groups really excluded
-const = [c for c in feat if prim[c].nunique() <= 1]                        # constant columns: none
-fd["constant_in_primary"] = fd.feature.isin(const).astype(int)
-fd["n_nonzero_primary"]  = fd.feature.map(lambda c: int((prim[c] != 0).sum()))
+assert not any(c.endswith(("_nearest_leader_dist", "_leader_reachable")) for c in feat)  # old coding gone
+const = [c for c in feat if main[c].nunique() <= 1]                        # constant in the main sample
+fd["constant_in_main"] = fd.feature.isin(const).astype(int)
+fd["n_nonzero_main"]  = fd.feature.map(lambda c: int((main[c] != 0).sum()))
 fd.to_csv(OUT / "feature_dictionary.csv", index=False)
 ```
 
 **What is checked:**
-- The primary sample covers all 43 villages.
+- Both samples cover all 43 villages.
 - No feature has a missing value.
-- No excluded group slipped in: individual covariates (`ind_`), village summaries (`vil_`), peer take-up (`peer_`) or diffusion centrality.
-- No column is constant in the primary sample.
+- No excluded group slipped in: individual covariates (`ind_`), village summaries (`vil_`), peer take-up (`peer_`) or diffusion centrality. Neither did the old numeric leader distance.
+- Four columns are constant in the main sample: `surveyed`, `net_comb_leader_dist_none` (every surveyed household reaches a leader), `hh_latrine_UNKNOWN` and `nbr_has_ties`. They stay in the file, flagged in the dictionary; the models drop constant columns inside each training fold.
 
 The notebook also prints facts that are recorded in the log:
 
 | Fact | Value |
 |---|---|
-| Primary sample | 8,441 rows, take-up 0.175, 225 features (p/n = 0.027), villages of 92–321 households |
-| Feature pairs with \|correlation\| > 0.99 | 1 of 25,200: `net_comb_leader_reachable` and `nbr_has_ties`, which are identical in the primary sample. The next closest pairs are religion Hindu/Islam (0.990) and each channel's nearest-leader distance against its reachable flag (about 0.98). |
-| Survey artifact | Mean combined degree is 4.12 if unsurveyed and 14.44 if surveyed. Eigenvector is 0.101 against 0.307. |
-| Households with no ties | 455. **None of them was surveyed.** The same 455 have no path to any leader (5.4%). |
-| Caste source, primary sample | Household file 5,922; individual file 1,047; UNKNOWN 1,472 |
+| Main sample | 3,800 rows, take-up 0.1897, 251 features (p/n = 0.066), villages of 34–143 households |
+| Comparison file | 8,441 rows, take-up 0.1750 |
+| Combined-layer steps to a leader, main sample | 1 step 3,287; 2 steps 508; 3+ steps 5; no path 0 |
+| Feature pairs with \|correlation\| > 0.99, main sample | 1 of 30,381: `net_comb_leader_dist_1` and `net_comb_leader_dist_2` (0.994), near-complements because only 5 households are 3+ steps away. Next are latrine none/owned (0.989) and religion Hindu/Islam (0.981). |
+| Survey artifact (all non-leaders) | Mean combined degree is 4.12 if unsurveyed and 14.44 if surveyed. Eigenvector is 0.101 against 0.307. |
+| Households with no ties (all non-leaders) | 455. **None of them was surveyed.** The same 455 have no path to any leader. |
+| Caste source | Main sample: household file 2,743; individual file 1,047; UNKNOWN 10. All non-leaders: 5,922 / 1,047 / 1,472. |
 
 ### 5.5 Save
 ```python
-df.to_parquet(OUT / "features_full.parquet", index=False)                         # 9,598 x 230
-prim.to_parquet(OUT / "primary_nonleaders_43.parquet", index=False)               # 8,441 x 230
-prim[prim.surveyed == 1].to_parquet(OUT / "primary_surveyed_only.parquet", index=False)   # 3,800 x 230
-# plus a .csv copy of each
+for name, d in [("features_full", df),                    # 9,598 x 256
+                ("main_surveyed_nonleaders", main),       # 3,800 x 256
+                ("all_nonleaders", allnl)]:               # 8,441 x 256
+    d.to_parquet(OUT / f"{name}.parquet", index=False)
+    d.to_csv(OUT / f"{name}.csv", index=False)
 ```
 
-**The 230 columns** are 225 features plus 5 non-feature columns: `village`, `hhid`, `adjmatrix_key`, the outcome `MF`, and `leader`.
+**The 256 columns** are 251 features plus 5 non-feature columns: `village`, `hhid`, `adjmatrix_key`, the outcome `MF`, and `leader`.
+
+**What the models use (decision 2026-12-07).** The data files keep all 251 features, but the models use 235 of them. `analysis/models.py` (`block_features`, switch `MF_LAYERS=channels`) leaves out the 16 combined-layer own-position and leader columns, those with `layer == "combined"` in groups `own_position` and `leader_relation`. The 11 neighborhood features stay on the combined layer. Nothing in the data build changes, and `MF_LAYERS=all` restores the 251.
 
 ## Part 6. Running it, and how to know you've replicated it
 
@@ -690,16 +706,17 @@ From `final_project/notebooks/`:
 | Check | Expected |
 |---|---|
 | Households, 43 villages | 9,598 |
-| Primary sample (non-leaders) | 8,441, take-up 0.1750 |
-| Surveyed-only comparison | 3,800, take-up 0.1897 |
+| Main sample (surveyed non-leaders) | 3,800, take-up 0.1897 |
+| Comparison (all non-leaders) | 8,441, take-up 0.1750 |
 | Villages with household-number gaps | 1, 3, 4, 6, 20, 21, 23, 45, 71 |
 | BCDJ covariate file match (rooms and beds, 100%) | 42 of 43 villages; village 48 explained by its column layout |
 | Largest difference from BCDJ's village take-up `mf` | about 4.7e-06 |
 | Combined ties; cells differing from the union of channels | 44,367; 0 |
-| Network table | 9,598 × 184; mean combined degree 9.25 |
+| Network table | 9,598 × 210; mean combined degree 9.25 |
+| Combined-layer leader steps, main sample (1 / 2 / 3+ / none) | 3,287 / 508 / 5 / 0 |
 | Caste: from household file / individual file / UNKNOWN | 6,734 / 1,243 / 1,621 (UNKNOWN 29.8% → 16.9%) |
 | Caps | rooms 8, beds 7 |
-| Features | 225 (104 / 78 / 24 / 11 / 6 / 2) |
+| Features | 251 (104 / 104 / 24 / 11 / 6 / 2) |
 | No-tie households | 455, none surveyed |
 
 ## Part 7. What is in the data and what we computed
@@ -713,10 +730,10 @@ From `final_project/notebooks/`:
 | Caste | 6 | household census, filled from the individual file | Labels standardized; blanks filled by ID join (head first); 0/1 columns |
 | `caste_from_individual` | 1 | created | Marks the filled caste values |
 | Own network position | 104 | **computed** from the matrices | 8 measures × 13 layers |
-| Relation to leaders | 78 | **computed** from the matrices and leader flags | 6 measures × 13 layers |
+| Relation to leaders | 104 | **computed** from the matrices and leader flags | 8 columns × 13 layers (4 distance categories, 3 counts, 1 share) |
 | Neighborhood | 11 | **computed** from the combined matrix and the covariates | Contact averages and similarity shares |
 
-**In total, 31 features come from the data (cleaned or recoded) and 194 were computed by us.**
+**In total, 31 features come from the data (cleaned or recoded) and 220 were computed by us.**
 
 **Left out on purpose** (reasons in the log):
 - neighbors' take-up (flagged)
@@ -729,5 +746,5 @@ From `final_project/notebooks/`:
 - **Direction is lost.** The networks come symmetrized: a tie exists if either household named the other.
 - **Take-up is binary.** It means "ever took up", with no timing.
 - **The take-up join rests on row order.** It is backed by the five checks in Part 2 but not proven, because the ID-keyed dummy described in the README is missing from our copy.
-- **Survey coverage shapes the network.** Only about 46% of households were surveyed, so the positions of unsurveyed households are measured only through others' answers. Hence the `surveyed` flag and the surveyed-only comparison file.
-- **About 17% of caste stays UNKNOWN**, concentrated in villages that did not record it.
+- **Survey coverage shapes the network.** Only about 46% of households were surveyed, so the positions of unsurveyed households are measured only through others' answers. Hence the main sample of surveyed households, with the `surveyed` flag kept for the comparison file.
+- **Caste UNKNOWN:** about 17% of all households, concentrated in villages that did not record it, but only 10 households in the main sample.

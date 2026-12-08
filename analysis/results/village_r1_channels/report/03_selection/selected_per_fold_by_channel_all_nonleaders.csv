@@ -1,0 +1,26 @@
+block,channel,Elastic net,Lasso (CV)
+C,(not a channel),17.2,12.4
+L,borrowmoney,1.4,0.8
+L,helpdecision,1.0,0.2
+L,keroricecome,2.6,1.8
+L,keroricego,1.4,0.4
+L,lendmoney,1.4,1.0
+L,medic,1.2,0.4
+L,nonrel,4.2,2.4
+L,rel,1.4,0.8
+L,templecompany,0.2,0.0
+L,visitcome,1.6,1.0
+L,visitgo,3.0,1.8
+N,(not a channel),5.8,4.6
+O,borrowmoney,1.2,0.8
+O,giveadvice,3.2,2.4
+O,helpdecision,2.2,1.0
+O,keroricecome,1.4,0.6
+O,keroricego,0.8,0.2
+O,lendmoney,1.0,0.4
+O,medic,2.6,1.8
+O,nonrel,1.8,0.8
+O,rel,2.4,1.8
+O,templecompany,1.4,0.6
+O,visitcome,2.0,1.2
+O,visitgo,1.6,0.6

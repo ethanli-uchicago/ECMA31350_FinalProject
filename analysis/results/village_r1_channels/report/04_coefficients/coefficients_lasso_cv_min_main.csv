@@ -1,0 +1,40 @@
+feature,mean,min,max,folds non-zero,folds positive,folds negative,sign consistent,block,channel,measure
+hh_electricity_YES_PRIVATE,-0.09698050843355416,-0.14023718682983005,-0.05813851526526148,5,0,5,True,C,(not a channel),hh_electricity_YES_PRIVATE
+hh_caste_SC,0.0771902344102495,0.028521293141756058,0.11061696744016478,5,5,0,True,C,(not a channel),hh_caste_SC
+hh_caste_GENERAL,-0.07391997997910782,-0.1422641006038797,-0.0002910556884986775,5,0,5,True,C,(not a channel),hh_caste_GENERAL
+nbr_share_private_elec,-0.06498105088283265,-0.178399070097474,-0.015267288783466273,5,0,5,True,N,(not a channel),nbr_share_private_elec
+net_visitcome_eigenvector,0.05976658221218041,0.0,0.0995730387766526,4,4,0,True,O,visitcome,eigenvector
+nbr_mean_rooms,-0.0424138634076795,-0.07081068776510234,-0.004806115762351343,5,0,5,True,N,(not a channel),nbr_mean_rooms
+net_visitgo_avg_nbr_degree,-0.04069680367226138,-0.09812454324405098,0.0,4,0,4,True,O,visitgo,avg_nbr_degree
+net_nonrel_leaders_within3,-0.0341978661187759,-0.1134933452390454,0.0,3,0,3,True,L,nonrel,leaders_within3
+hh_religion_HINDUISM,-0.031871837988231115,-0.05251475941717407,0.0,4,0,4,True,C,(not a channel),hh_religion_HINDUISM
+net_medic_betweenness,0.02561594126811239,0.0,0.06235061037366368,3,3,0,True,O,medic,betweenness
+hh_roof5,-0.025176247476022245,-0.0469689987048122,0.0,4,0,4,True,C,(not a channel),hh_roof5
+nbr_same_electricity,-0.02203471723710194,-0.05658130449267747,0.0,2,0,2,True,N,(not a channel),nbr_same_electricity
+net_nonrel_avg_nbr_degree,-0.016771420946389427,-0.06248916347601672,0.0,2,0,2,True,O,nonrel,avg_nbr_degree
+net_nonrel_betweenness,0.015799380506731363,0.0,0.04980032658211426,2,2,0,True,O,nonrel,betweenness
+net_giveadvice_betweenness,0.015047936991240496,0.0,0.05069283670142732,2,2,0,True,O,giveadvice,betweenness
+hh_roof4,0.012405909273360657,0.0,0.044744656134336695,2,2,0,True,C,(not a channel),hh_roof4
+nbr_mean_beds,-0.011482070076853517,-0.05574689368718649,0.0,2,0,2,True,N,(not a channel),nbr_mean_beds
+hh_caste_MINORITY,0.01053656317445643,0.0,0.03078261419275667,2,2,0,True,C,(not a channel),hh_caste_MINORITY
+net_rel_eigenvector,0.010289645336743721,0.0,0.026507542979168634,4,4,0,True,O,rel,eigenvector
+net_giveadvice_harmonic_closeness,0.010231427148463954,0.0,0.040323426639056165,2,2,0,True,O,giveadvice,harmonic_closeness
+hh_religion_CHRISTIANITY,0.006747442429295215,0.0,0.03373721214647608,1,1,0,True,C,(not a channel),hh_religion_CHRISTIANITY
+net_giveadvice_eigenvector,0.0051317712394848124,0.0,0.017276998541789164,2,2,0,True,O,giveadvice,eigenvector
+hh_electricity_YES_GOVERNMENT,0.004813372414886928,0.0,0.02406686207443464,1,1,0,True,C,(not a channel),hh_electricity_YES_GOVERNMENT
+net_nonrel_kcore,-0.004728105100385304,-0.02364052550192652,0.0,1,0,1,True,O,nonrel,kcore
+nbr_mean_abs_rooms_diff,-0.004088321280612396,-0.019428525405753367,0.0,2,0,2,True,N,(not a channel),nbr_mean_abs_rooms_diff
+net_visitgo_eigenvector,0.004046005098046253,0.0,0.020230025490231264,1,1,0,True,O,visitgo,eigenvector
+net_giveadvice_kcore,0.0034560458667053096,0.0,0.017280229333526548,1,1,0,True,O,giveadvice,kcore
+net_helpdecision_avg_nbr_degree,-0.003289642381770346,-0.01644821190885173,0.0,1,0,1,True,O,helpdecision,avg_nbr_degree
+hh_latrine_NONE,0.0023114964678346167,0.0,0.011557482339173083,1,1,0,True,C,(not a channel),hh_latrine_NONE
+net_borrowmoney_leader_dist_3plus,-0.002105070438014777,-0.006660097458959179,0.0,2,0,2,True,L,borrowmoney,leader_dist_3plus
+net_nonrel_leader_dist_1,-0.0014850138700432803,-0.007425069350216402,0.0,1,0,1,True,L,nonrel,leader_dist_1
+net_templecompany_harmonic_closeness,0.0013269597683955678,0.0,0.006634798841977839,1,1,0,True,O,templecompany,harmonic_closeness
+nbr_mean_abs_beds_diff,-0.001164703763522979,-0.005403196906893135,0.0,2,0,2,True,N,(not a channel),nbr_mean_abs_beds_diff
+net_nonrel_clustering,-0.0011020471714994848,-0.005510235857497424,0.0,1,0,1,True,O,nonrel,clustering
+net_visitcome_leaders_within3,-0.0009957162745776382,-0.004978581372888191,0.0,1,0,1,True,L,visitcome,leaders_within3
+hh_caste_OBC,-0.0007412740918175747,-0.0037063704590878732,0.0,1,0,1,True,C,(not a channel),hh_caste_OBC
+hh_electricity_UNKNOWN,0.0004316851541854011,0.0,0.0021584257709270057,1,1,0,True,C,(not a channel),hh_electricity_UNKNOWN
+net_keroricego_leader_share_nbrs,0.00019979957782355904,0.0,0.0009989978891177952,1,1,0,True,L,keroricego,leader_share_nbrs
+nbr_same_religion,-1.458466445511e-06,-7.292332227555e-06,0.0,1,0,1,True,N,(not a channel),nbr_same_religion

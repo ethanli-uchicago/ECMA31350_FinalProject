@@ -1,226 +1,252 @@
-feature,group,layer,source,treatment,constant_in_primary,n_nonzero_primary
-surveyed,survey_flag,,household_characteristics.dta,hhSurveyed,0,3800
-net_comb_degree,own_position,combined,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7986
-net_comb_reach2,own_position,combined,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7986
-net_comb_avg_nbr_degree,own_position,combined,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7986
-net_comb_eigenvector,own_position,combined,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,8053
-net_comb_kcore,own_position,combined,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7986
-net_comb_harmonic_closeness,own_position,combined,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7986
-net_comb_betweenness,own_position,combined,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7056
-net_comb_clustering,own_position,combined,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6619
-net_comb_nearest_leader_dist,leader_relation,combined,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,8441
-net_comb_leader_reachable,leader_relation,combined,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7986
-net_comb_leaders_within1,leader_relation,combined,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,5201
-net_comb_leaders_within2,leader_relation,combined,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7872
-net_comb_leaders_within3,leader_relation,combined,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7985
-net_comb_leader_share_nbrs,leader_relation,combined,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,5201
-net_borrowmoney_degree,own_position,borrowmoney,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6719
-net_borrowmoney_reach2,own_position,borrowmoney,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6719
-net_borrowmoney_avg_nbr_degree,own_position,borrowmoney,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6719
-net_borrowmoney_eigenvector,own_position,borrowmoney,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6987
-net_borrowmoney_kcore,own_position,borrowmoney,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6719
-net_borrowmoney_harmonic_closeness,own_position,borrowmoney,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6719
-net_borrowmoney_betweenness,own_position,borrowmoney,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,5131
-net_borrowmoney_clustering,own_position,borrowmoney,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,3156
-net_borrowmoney_nearest_leader_dist,leader_relation,borrowmoney,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,8441
-net_borrowmoney_leader_reachable,leader_relation,borrowmoney,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6683
-net_borrowmoney_leaders_within1,leader_relation,borrowmoney,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,3110
-net_borrowmoney_leaders_within2,leader_relation,borrowmoney,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,5834
-net_borrowmoney_leaders_within3,leader_relation,borrowmoney,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6554
-net_borrowmoney_leader_share_nbrs,leader_relation,borrowmoney,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,3110
-net_lendmoney_degree,own_position,lendmoney,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6757
-net_lendmoney_reach2,own_position,lendmoney,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6757
-net_lendmoney_avg_nbr_degree,own_position,lendmoney,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6757
-net_lendmoney_eigenvector,own_position,lendmoney,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7073
-net_lendmoney_kcore,own_position,lendmoney,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6757
-net_lendmoney_harmonic_closeness,own_position,lendmoney,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6757
-net_lendmoney_betweenness,own_position,lendmoney,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,5084
-net_lendmoney_clustering,own_position,lendmoney,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,2955
-net_lendmoney_nearest_leader_dist,leader_relation,lendmoney,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,8441
-net_lendmoney_leader_reachable,leader_relation,lendmoney,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6732
-net_lendmoney_leaders_within1,leader_relation,lendmoney,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,2825
-net_lendmoney_leaders_within2,leader_relation,lendmoney,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,5589
-net_lendmoney_leaders_within3,leader_relation,lendmoney,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6542
-net_lendmoney_leader_share_nbrs,leader_relation,lendmoney,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,2825
-net_giveadvice_degree,own_position,giveadvice,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,5918
-net_giveadvice_reach2,own_position,giveadvice,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,5918
-net_giveadvice_avg_nbr_degree,own_position,giveadvice,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,5918
-net_giveadvice_eigenvector,own_position,giveadvice,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6134
-net_giveadvice_kcore,own_position,giveadvice,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,5918
-net_giveadvice_harmonic_closeness,own_position,giveadvice,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,5918
-net_giveadvice_betweenness,own_position,giveadvice,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,3908
-net_giveadvice_clustering,own_position,giveadvice,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,1545
-net_giveadvice_nearest_leader_dist,leader_relation,giveadvice,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,8441
-net_giveadvice_leader_reachable,leader_relation,giveadvice,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,5622
-net_giveadvice_leaders_within1,leader_relation,giveadvice,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,2185
-net_giveadvice_leaders_within2,leader_relation,giveadvice,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,4236
-net_giveadvice_leaders_within3,leader_relation,giveadvice,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,5196
-net_giveadvice_leader_share_nbrs,leader_relation,giveadvice,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,2185
-net_helpdecision_degree,own_position,helpdecision,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6014
-net_helpdecision_reach2,own_position,helpdecision,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6014
-net_helpdecision_avg_nbr_degree,own_position,helpdecision,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6014
-net_helpdecision_eigenvector,own_position,helpdecision,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6326
-net_helpdecision_kcore,own_position,helpdecision,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6014
-net_helpdecision_harmonic_closeness,own_position,helpdecision,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6014
-net_helpdecision_betweenness,own_position,helpdecision,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,4002
-net_helpdecision_clustering,own_position,helpdecision,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,1912
-net_helpdecision_nearest_leader_dist,leader_relation,helpdecision,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,8441
-net_helpdecision_leader_reachable,leader_relation,helpdecision,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,5818
-net_helpdecision_leaders_within1,leader_relation,helpdecision,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,2442
-net_helpdecision_leaders_within2,leader_relation,helpdecision,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,4560
-net_helpdecision_leaders_within3,leader_relation,helpdecision,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,5455
-net_helpdecision_leader_share_nbrs,leader_relation,helpdecision,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,2442
-net_keroricego_degree,own_position,keroricego,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6887
-net_keroricego_reach2,own_position,keroricego,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6887
-net_keroricego_avg_nbr_degree,own_position,keroricego,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6887
-net_keroricego_eigenvector,own_position,keroricego,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7183
-net_keroricego_kcore,own_position,keroricego,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6887
-net_keroricego_harmonic_closeness,own_position,keroricego,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6887
-net_keroricego_betweenness,own_position,keroricego,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,5094
-net_keroricego_clustering,own_position,keroricego,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,3673
-net_keroricego_nearest_leader_dist,leader_relation,keroricego,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,8441
-net_keroricego_leader_reachable,leader_relation,keroricego,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6845
-net_keroricego_leaders_within1,leader_relation,keroricego,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,2886
-net_keroricego_leaders_within2,leader_relation,keroricego,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,5491
-net_keroricego_leaders_within3,leader_relation,keroricego,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6524
-net_keroricego_leader_share_nbrs,leader_relation,keroricego,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,2886
-net_keroricecome_degree,own_position,keroricecome,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6872
-net_keroricecome_reach2,own_position,keroricecome,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6872
-net_keroricecome_avg_nbr_degree,own_position,keroricecome,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6872
-net_keroricecome_eigenvector,own_position,keroricecome,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7159
-net_keroricecome_kcore,own_position,keroricecome,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6872
-net_keroricecome_harmonic_closeness,own_position,keroricecome,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6872
-net_keroricecome_betweenness,own_position,keroricecome,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,5084
-net_keroricecome_clustering,own_position,keroricecome,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,3648
-net_keroricecome_nearest_leader_dist,leader_relation,keroricecome,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,8441
-net_keroricecome_leader_reachable,leader_relation,keroricecome,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6835
-net_keroricecome_leaders_within1,leader_relation,keroricecome,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,2813
-net_keroricecome_leaders_within2,leader_relation,keroricecome,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,5456
-net_keroricecome_leaders_within3,leader_relation,keroricecome,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6526
-net_keroricecome_leader_share_nbrs,leader_relation,keroricecome,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,2813
-net_visitgo_degree,own_position,visitgo,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7288
-net_visitgo_reach2,own_position,visitgo,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7288
-net_visitgo_avg_nbr_degree,own_position,visitgo,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7288
-net_visitgo_eigenvector,own_position,visitgo,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7477
-net_visitgo_kcore,own_position,visitgo,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7288
-net_visitgo_harmonic_closeness,own_position,visitgo,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7288
-net_visitgo_betweenness,own_position,visitgo,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,5819
-net_visitgo_clustering,own_position,visitgo,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,4512
-net_visitgo_nearest_leader_dist,leader_relation,visitgo,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,8441
-net_visitgo_leader_reachable,leader_relation,visitgo,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7286
-net_visitgo_leaders_within1,leader_relation,visitgo,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,3587
-net_visitgo_leaders_within2,leader_relation,visitgo,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6620
-net_visitgo_leaders_within3,leader_relation,visitgo,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7225
-net_visitgo_leader_share_nbrs,leader_relation,visitgo,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,3587
-net_visitcome_degree,own_position,visitcome,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7279
-net_visitcome_reach2,own_position,visitcome,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7279
-net_visitcome_avg_nbr_degree,own_position,visitcome,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7279
-net_visitcome_eigenvector,own_position,visitcome,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7497
-net_visitcome_kcore,own_position,visitcome,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7279
-net_visitcome_harmonic_closeness,own_position,visitcome,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7279
-net_visitcome_betweenness,own_position,visitcome,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,5830
-net_visitcome_clustering,own_position,visitcome,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,4419
-net_visitcome_nearest_leader_dist,leader_relation,visitcome,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,8441
-net_visitcome_leader_reachable,leader_relation,visitcome,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7275
-net_visitcome_leaders_within1,leader_relation,visitcome,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,3503
-net_visitcome_leaders_within2,leader_relation,visitcome,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6577
-net_visitcome_leaders_within3,leader_relation,visitcome,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7202
-net_visitcome_leader_share_nbrs,leader_relation,visitcome,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,3503
-net_medic_degree,own_position,medic,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6568
-net_medic_reach2,own_position,medic,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6568
-net_medic_avg_nbr_degree,own_position,medic,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6568
-net_medic_eigenvector,own_position,medic,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6804
-net_medic_kcore,own_position,medic,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6568
-net_medic_harmonic_closeness,own_position,medic,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6568
-net_medic_betweenness,own_position,medic,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,4774
-net_medic_clustering,own_position,medic,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,2957
-net_medic_nearest_leader_dist,leader_relation,medic,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,8441
-net_medic_leader_reachable,leader_relation,medic,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6425
-net_medic_leaders_within1,leader_relation,medic,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,2736
-net_medic_leaders_within2,leader_relation,medic,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,5277
-net_medic_leaders_within3,leader_relation,medic,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6147
-net_medic_leader_share_nbrs,leader_relation,medic,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,2736
-net_templecompany_degree,own_position,templecompany,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,1854
-net_templecompany_reach2,own_position,templecompany,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,1854
-net_templecompany_avg_nbr_degree,own_position,templecompany,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,1854
-net_templecompany_eigenvector,own_position,templecompany,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,759
-net_templecompany_kcore,own_position,templecompany,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,1854
-net_templecompany_harmonic_closeness,own_position,templecompany,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,1854
-net_templecompany_betweenness,own_position,templecompany,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,496
-net_templecompany_clustering,own_position,templecompany,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,96
-net_templecompany_nearest_leader_dist,leader_relation,templecompany,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,8441
-net_templecompany_leader_reachable,leader_relation,templecompany,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,759
-net_templecompany_leaders_within1,leader_relation,templecompany,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,397
-net_templecompany_leaders_within2,leader_relation,templecompany,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,599
-net_templecompany_leaders_within3,leader_relation,templecompany,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,690
-net_templecompany_leader_share_nbrs,leader_relation,templecompany,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,397
-net_rel_degree,own_position,rel,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6441
-net_rel_reach2,own_position,rel,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6441
-net_rel_avg_nbr_degree,own_position,rel,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6441
-net_rel_eigenvector,own_position,rel,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6189
-net_rel_kcore,own_position,rel,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6441
-net_rel_harmonic_closeness,own_position,rel,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6441
-net_rel_betweenness,own_position,rel,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,3719
-net_rel_clustering,own_position,rel,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,3125
-net_rel_nearest_leader_dist,leader_relation,rel,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,8441
-net_rel_leader_reachable,leader_relation,rel,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,5598
-net_rel_leaders_within1,leader_relation,rel,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,2097
-net_rel_leaders_within2,leader_relation,rel,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,3836
-net_rel_leaders_within3,leader_relation,rel,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,4818
-net_rel_leader_share_nbrs,leader_relation,rel,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,2097
-net_nonrel_degree,own_position,nonrel,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7008
-net_nonrel_reach2,own_position,nonrel,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7008
-net_nonrel_avg_nbr_degree,own_position,nonrel,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7008
-net_nonrel_eigenvector,own_position,nonrel,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7240
-net_nonrel_kcore,own_position,nonrel,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7008
-net_nonrel_harmonic_closeness,own_position,nonrel,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,7008
-net_nonrel_betweenness,own_position,nonrel,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,5634
-net_nonrel_clustering,own_position,nonrel,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,3665
-net_nonrel_nearest_leader_dist,leader_relation,nonrel,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,8441
-net_nonrel_leader_reachable,leader_relation,nonrel,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6994
-net_nonrel_leaders_within1,leader_relation,nonrel,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,3482
-net_nonrel_leaders_within2,leader_relation,nonrel,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6372
-net_nonrel_leaders_within3,leader_relation,nonrel,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,6944
-net_nonrel_leader_share_nbrs,leader_relation,nonrel,network adjacency (household version),whole village web; no path to leader -> distance 10 + reachable flag,0,3482
+feature,group,layer,source,treatment,constant_in_main,n_nonzero_main
+surveyed,survey_flag,,household_characteristics.dta,hhSurveyed,1,3800
+net_comb_degree,own_position,combined,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3800
+net_comb_reach2,own_position,combined,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3800
+net_comb_avg_nbr_degree,own_position,combined,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3800
+net_comb_eigenvector,own_position,combined,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3800
+net_comb_kcore,own_position,combined,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3800
+net_comb_harmonic_closeness,own_position,combined,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3800
+net_comb_betweenness,own_position,combined,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3796
+net_comb_clustering,own_position,combined,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3751
+net_comb_leader_dist_1,leader_relation,combined,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3287
+net_comb_leader_dist_2,leader_relation,combined,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,508
+net_comb_leader_dist_3plus,leader_relation,combined,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,5
+net_comb_leader_dist_none,leader_relation,combined,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,1,0
+net_comb_leaders_within1,leader_relation,combined,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3287
+net_comb_leaders_within2,leader_relation,combined,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3795
+net_comb_leaders_within3,leader_relation,combined,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3800
+net_comb_leader_share_nbrs,leader_relation,combined,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3287
+net_borrowmoney_degree,own_position,borrowmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3795
+net_borrowmoney_reach2,own_position,borrowmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3795
+net_borrowmoney_avg_nbr_degree,own_position,borrowmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3795
+net_borrowmoney_eigenvector,own_position,borrowmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3783
+net_borrowmoney_kcore,own_position,borrowmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3795
+net_borrowmoney_harmonic_closeness,own_position,borrowmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3795
+net_borrowmoney_betweenness,own_position,borrowmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3634
+net_borrowmoney_clustering,own_position,borrowmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2461
+net_borrowmoney_leader_dist_1,leader_relation,borrowmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2330
+net_borrowmoney_leader_dist_2,leader_relation,borrowmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1213
+net_borrowmoney_leader_dist_3plus,leader_relation,borrowmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,237
+net_borrowmoney_leader_dist_none,leader_relation,borrowmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,20
+net_borrowmoney_leaders_within1,leader_relation,borrowmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2330
+net_borrowmoney_leaders_within2,leader_relation,borrowmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3543
+net_borrowmoney_leaders_within3,leader_relation,borrowmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3753
+net_borrowmoney_leader_share_nbrs,leader_relation,borrowmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2330
+net_lendmoney_degree,own_position,lendmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3769
+net_lendmoney_reach2,own_position,lendmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3769
+net_lendmoney_avg_nbr_degree,own_position,lendmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3769
+net_lendmoney_eigenvector,own_position,lendmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3770
+net_lendmoney_kcore,own_position,lendmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3769
+net_lendmoney_harmonic_closeness,own_position,lendmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3769
+net_lendmoney_betweenness,own_position,lendmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3561
+net_lendmoney_clustering,own_position,lendmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2307
+net_lendmoney_leader_dist_1,leader_relation,lendmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2012
+net_lendmoney_leader_dist_2,leader_relation,lendmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1358
+net_lendmoney_leader_dist_3plus,leader_relation,lendmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,386
+net_lendmoney_leader_dist_none,leader_relation,lendmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,44
+net_lendmoney_leaders_within1,leader_relation,lendmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2012
+net_lendmoney_leaders_within2,leader_relation,lendmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3370
+net_lendmoney_leaders_within3,leader_relation,lendmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3695
+net_lendmoney_leader_share_nbrs,leader_relation,lendmoney,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2012
+net_giveadvice_degree,own_position,giveadvice,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3570
+net_giveadvice_reach2,own_position,giveadvice,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3570
+net_giveadvice_avg_nbr_degree,own_position,giveadvice,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3570
+net_giveadvice_eigenvector,own_position,giveadvice,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3442
+net_giveadvice_kcore,own_position,giveadvice,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3570
+net_giveadvice_harmonic_closeness,own_position,giveadvice,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3570
+net_giveadvice_betweenness,own_position,giveadvice,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2957
+net_giveadvice_clustering,own_position,giveadvice,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1264
+net_giveadvice_leader_dist_1,leader_relation,giveadvice,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1621
+net_giveadvice_leader_dist_2,leader_relation,giveadvice,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1118
+net_giveadvice_leader_dist_3plus,leader_relation,giveadvice,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,667
+net_giveadvice_leader_dist_none,leader_relation,giveadvice,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,394
+net_giveadvice_leaders_within1,leader_relation,giveadvice,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1621
+net_giveadvice_leaders_within2,leader_relation,giveadvice,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2739
+net_giveadvice_leaders_within3,leader_relation,giveadvice,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3206
+net_giveadvice_leader_share_nbrs,leader_relation,giveadvice,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1621
+net_helpdecision_degree,own_position,helpdecision,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3674
+net_helpdecision_reach2,own_position,helpdecision,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3674
+net_helpdecision_avg_nbr_degree,own_position,helpdecision,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3674
+net_helpdecision_eigenvector,own_position,helpdecision,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3626
+net_helpdecision_kcore,own_position,helpdecision,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3674
+net_helpdecision_harmonic_closeness,own_position,helpdecision,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3674
+net_helpdecision_betweenness,own_position,helpdecision,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3102
+net_helpdecision_clustering,own_position,helpdecision,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1579
+net_helpdecision_leader_dist_1,leader_relation,helpdecision,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1929
+net_helpdecision_leader_dist_2,leader_relation,helpdecision,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1092
+net_helpdecision_leader_dist_3plus,leader_relation,helpdecision,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,548
+net_helpdecision_leader_dist_none,leader_relation,helpdecision,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,231
+net_helpdecision_leaders_within1,leader_relation,helpdecision,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1929
+net_helpdecision_leaders_within2,leader_relation,helpdecision,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3021
+net_helpdecision_leaders_within3,leader_relation,helpdecision,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3425
+net_helpdecision_leader_share_nbrs,leader_relation,helpdecision,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1929
+net_keroricego_degree,own_position,keroricego,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3795
+net_keroricego_reach2,own_position,keroricego,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3795
+net_keroricego_avg_nbr_degree,own_position,keroricego,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3795
+net_keroricego_eigenvector,own_position,keroricego,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3776
+net_keroricego_kcore,own_position,keroricego,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3795
+net_keroricego_harmonic_closeness,own_position,keroricego,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3795
+net_keroricego_betweenness,own_position,keroricego,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3594
+net_keroricego_clustering,own_position,keroricego,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2743
+net_keroricego_leader_dist_1,leader_relation,keroricego,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2060
+net_keroricego_leader_dist_2,leader_relation,keroricego,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1264
+net_keroricego_leader_dist_3plus,leader_relation,keroricego,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,449
+net_keroricego_leader_dist_none,leader_relation,keroricego,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,27
+net_keroricego_leaders_within1,leader_relation,keroricego,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2060
+net_keroricego_leaders_within2,leader_relation,keroricego,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3324
+net_keroricego_leaders_within3,leader_relation,keroricego,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3676
+net_keroricego_leader_share_nbrs,leader_relation,keroricego,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2060
+net_keroricecome_degree,own_position,keroricecome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3788
+net_keroricecome_reach2,own_position,keroricecome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3788
+net_keroricecome_avg_nbr_degree,own_position,keroricecome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3788
+net_keroricecome_eigenvector,own_position,keroricecome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3771
+net_keroricecome_kcore,own_position,keroricecome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3788
+net_keroricecome_harmonic_closeness,own_position,keroricecome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3788
+net_keroricecome_betweenness,own_position,keroricecome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3600
+net_keroricecome_clustering,own_position,keroricecome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2740
+net_keroricecome_leader_dist_1,leader_relation,keroricecome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1982
+net_keroricecome_leader_dist_2,leader_relation,keroricecome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1323
+net_keroricecome_leader_dist_3plus,leader_relation,keroricecome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,463
+net_keroricecome_leader_dist_none,leader_relation,keroricecome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,32
+net_keroricecome_leaders_within1,leader_relation,keroricecome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1982
+net_keroricecome_leaders_within2,leader_relation,keroricecome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3305
+net_keroricecome_leaders_within3,leader_relation,keroricecome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3670
+net_keroricecome_leader_share_nbrs,leader_relation,keroricecome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1982
+net_visitgo_degree,own_position,visitgo,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3797
+net_visitgo_reach2,own_position,visitgo,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3797
+net_visitgo_avg_nbr_degree,own_position,visitgo,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3797
+net_visitgo_eigenvector,own_position,visitgo,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3795
+net_visitgo_kcore,own_position,visitgo,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3797
+net_visitgo_harmonic_closeness,own_position,visitgo,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3797
+net_visitgo_betweenness,own_position,visitgo,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3739
+net_visitgo_clustering,own_position,visitgo,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3221
+net_visitgo_leader_dist_1,leader_relation,visitgo,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2524
+net_visitgo_leader_dist_2,leader_relation,visitgo,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1135
+net_visitgo_leader_dist_3plus,leader_relation,visitgo,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,137
+net_visitgo_leader_dist_none,leader_relation,visitgo,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,4
+net_visitgo_leaders_within1,leader_relation,visitgo,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2524
+net_visitgo_leaders_within2,leader_relation,visitgo,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3659
+net_visitgo_leaders_within3,leader_relation,visitgo,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3786
+net_visitgo_leader_share_nbrs,leader_relation,visitgo,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2524
+net_visitcome_degree,own_position,visitcome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3797
+net_visitcome_reach2,own_position,visitcome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3797
+net_visitcome_avg_nbr_degree,own_position,visitcome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3797
+net_visitcome_eigenvector,own_position,visitcome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3796
+net_visitcome_kcore,own_position,visitcome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3797
+net_visitcome_harmonic_closeness,own_position,visitcome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3797
+net_visitcome_betweenness,own_position,visitcome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3734
+net_visitcome_clustering,own_position,visitcome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3168
+net_visitcome_leader_dist_1,leader_relation,visitcome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2454
+net_visitcome_leader_dist_2,leader_relation,visitcome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1186
+net_visitcome_leader_dist_3plus,leader_relation,visitcome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,155
+net_visitcome_leader_dist_none,leader_relation,visitcome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,5
+net_visitcome_leaders_within1,leader_relation,visitcome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2454
+net_visitcome_leaders_within2,leader_relation,visitcome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3640
+net_visitcome_leaders_within3,leader_relation,visitcome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3782
+net_visitcome_leader_share_nbrs,leader_relation,visitcome,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2454
+net_medic_degree,own_position,medic,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3715
+net_medic_reach2,own_position,medic,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3715
+net_medic_avg_nbr_degree,own_position,medic,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3715
+net_medic_eigenvector,own_position,medic,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3655
+net_medic_kcore,own_position,medic,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3715
+net_medic_harmonic_closeness,own_position,medic,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3715
+net_medic_betweenness,own_position,medic,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3412
+net_medic_clustering,own_position,medic,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2287
+net_medic_leader_dist_1,leader_relation,medic,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1993
+net_medic_leader_dist_2,leader_relation,medic,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1226
+net_medic_leader_dist_3plus,leader_relation,medic,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,414
+net_medic_leader_dist_none,leader_relation,medic,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,167
+net_medic_leaders_within1,leader_relation,medic,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1993
+net_medic_leaders_within2,leader_relation,medic,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3219
+net_medic_leaders_within3,leader_relation,medic,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3544
+net_medic_leader_share_nbrs,leader_relation,medic,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1993
+net_templecompany_degree,own_position,templecompany,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1300
+net_templecompany_reach2,own_position,templecompany,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1300
+net_templecompany_avg_nbr_degree,own_position,templecompany,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1300
+net_templecompany_eigenvector,own_position,templecompany,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,458
+net_templecompany_kcore,own_position,templecompany,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1300
+net_templecompany_harmonic_closeness,own_position,templecompany,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1300
+net_templecompany_betweenness,own_position,templecompany,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,445
+net_templecompany_clustering,own_position,templecompany,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,77
+net_templecompany_leader_dist_1,leader_relation,templecompany,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,308
+net_templecompany_leader_dist_2,leader_relation,templecompany,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,138
+net_templecompany_leader_dist_3plus,leader_relation,templecompany,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,97
+net_templecompany_leader_dist_none,leader_relation,templecompany,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3257
+net_templecompany_leaders_within1,leader_relation,templecompany,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,308
+net_templecompany_leaders_within2,leader_relation,templecompany,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,446
+net_templecompany_leaders_within3,leader_relation,templecompany,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,495
+net_templecompany_leader_share_nbrs,leader_relation,templecompany,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,308
+net_rel_degree,own_position,rel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3611
+net_rel_reach2,own_position,rel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3611
+net_rel_avg_nbr_degree,own_position,rel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3611
+net_rel_eigenvector,own_position,rel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3264
+net_rel_kcore,own_position,rel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3611
+net_rel_harmonic_closeness,own_position,rel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3611
+net_rel_betweenness,own_position,rel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2748
+net_rel_clustering,own_position,rel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2225
+net_rel_leader_dist_1,leader_relation,rel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1414
+net_rel_leader_dist_2,leader_relation,rel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,878
+net_rel_leader_dist_3plus,leader_relation,rel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,848
+net_rel_leader_dist_none,leader_relation,rel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,660
+net_rel_leaders_within1,leader_relation,rel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1414
+net_rel_leaders_within2,leader_relation,rel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2292
+net_rel_leaders_within3,leader_relation,rel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2781
+net_rel_leader_share_nbrs,leader_relation,rel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1414
+net_nonrel_degree,own_position,nonrel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3797
+net_nonrel_reach2,own_position,nonrel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3797
+net_nonrel_avg_nbr_degree,own_position,nonrel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3797
+net_nonrel_eigenvector,own_position,nonrel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3789
+net_nonrel_kcore,own_position,nonrel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3797
+net_nonrel_harmonic_closeness,own_position,nonrel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3797
+net_nonrel_betweenness,own_position,nonrel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3730
+net_nonrel_clustering,own_position,nonrel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2833
+net_nonrel_leader_dist_1,leader_relation,nonrel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2529
+net_nonrel_leader_dist_2,leader_relation,nonrel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,1128
+net_nonrel_leader_dist_3plus,leader_relation,nonrel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,133
+net_nonrel_leader_dist_none,leader_relation,nonrel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,10
+net_nonrel_leaders_within1,leader_relation,nonrel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2529
+net_nonrel_leaders_within2,leader_relation,nonrel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3657
+net_nonrel_leaders_within3,leader_relation,nonrel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,3778
+net_nonrel_leader_share_nbrs,leader_relation,nonrel,network adjacency (household version),whole village web; steps to nearest leader as 0/1 categories 1 / 2 / 3plus / none,0,2529
 caste_from_individual,survey_flag,,individual_characteristics.dta,flag: caste filled from individual file,0,1047
-hh_rooms,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,8297
-hh_beds,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,4026
-hh_roof1,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,196
-hh_roof2,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,2919
-hh_roof3,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,2349
-hh_roof4,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,1754
-hh_roof5,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,856
-hh_caste_GENERAL,caste,,"household file, filled from individual file",one 0/1 column per category; UNKNOWN if neither file has it,0,788
-hh_caste_MINORITY,caste,,"household file, filled from individual file",one 0/1 column per category; UNKNOWN if neither file has it,0,238
-hh_caste_OBC,caste,,"household file, filled from individual file",one 0/1 column per category; UNKNOWN if neither file has it,0,3553
-hh_caste_SC,caste,,"household file, filled from individual file",one 0/1 column per category; UNKNOWN if neither file has it,0,2021
-hh_caste_ST,caste,,"household file, filled from individual file",one 0/1 column per category; UNKNOWN if neither file has it,0,369
-hh_caste_UNKNOWN,caste,,"household file, filled from individual file",one 0/1 column per category; UNKNOWN if neither file has it,0,1472
-hh_religion_CHRISTIANITY,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,8
-hh_religion_HINDUISM,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,8033
-hh_religion_ISLAM,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,400
-hh_ownrent_GIVEN_BY_GOVERNMENT,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,316
-hh_ownrent_LEASED,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,14
-hh_ownrent_OWNED,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,7546
-hh_ownrent_OWNED_BUT_SHARED,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,74
-hh_ownrent_RENTED,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,486
-hh_ownrent_UNKNOWN,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,5
-hh_electricity_NO,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,643
-hh_electricity_UNKNOWN,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,3
-hh_electricity_YES_GOVERNMENT,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,2661
-hh_electricity_YES_PRIVATE,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,5134
-hh_latrine_COMMON,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,52
-hh_latrine_NONE,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,6264
-hh_latrine_OWNED,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,2124
-hh_latrine_UNKNOWN,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,1
-nbr_has_ties,neighborhood,combined,network + household covariates,0 if no ties (nbr_has_ties); caste similarity only where both known,0,7986
-nbr_mean_rooms,neighborhood,combined,network + household covariates,0 if no ties (nbr_has_ties); caste similarity only where both known,0,7974
-nbr_mean_beds,neighborhood,combined,network + household covariates,0 if no ties (nbr_has_ties); caste similarity only where both known,0,7194
-nbr_share_private_elec,neighborhood,combined,network + household covariates,0 if no ties (nbr_has_ties); caste similarity only where both known,0,7467
-nbr_same_religion,neighborhood,combined,network + household covariates,0 if no ties (nbr_has_ties); caste similarity only where both known,0,7956
-nbr_same_electricity,neighborhood,combined,network + household covariates,0 if no ties (nbr_has_ties); caste similarity only where both known,0,7152
-nbr_same_roof,neighborhood,combined,network + household covariates,0 if no ties (nbr_has_ties); caste similarity only where both known,0,6651
-nbr_mean_abs_rooms_diff,neighborhood,combined,network + household covariates,0 if no ties (nbr_has_ties); caste similarity only where both known,0,7663
-nbr_mean_abs_beds_diff,neighborhood,combined,network + household covariates,0 if no ties (nbr_has_ties); caste similarity only where both known,0,7278
-nbr_caste_defined,neighborhood,combined,network + household covariates,0 if no ties (nbr_has_ties); caste similarity only where both known,0,6670
-nbr_same_caste,neighborhood,combined,network + household covariates,0 if no ties (nbr_has_ties); caste similarity only where both known,0,6415
+hh_rooms,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,3746
+hh_beds,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,1877
+hh_roof1,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,84
+hh_roof2,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,1314
+hh_roof3,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,1061
+hh_roof4,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,801
+hh_roof5,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,386
+hh_caste_GENERAL,caste,,"household file, filled from individual file",one 0/1 column per category; UNKNOWN if neither file has it,0,417
+hh_caste_MINORITY,caste,,"household file, filled from individual file",one 0/1 column per category; UNKNOWN if neither file has it,0,115
+hh_caste_OBC,caste,,"household file, filled from individual file",one 0/1 column per category; UNKNOWN if neither file has it,0,1930
+hh_caste_SC,caste,,"household file, filled from individual file",one 0/1 column per category; UNKNOWN if neither file has it,0,1096
+hh_caste_ST,caste,,"household file, filled from individual file",one 0/1 column per category; UNKNOWN if neither file has it,0,232
+hh_caste_UNKNOWN,caste,,"household file, filled from individual file",one 0/1 column per category; UNKNOWN if neither file has it,0,10
+hh_religion_CHRISTIANITY,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,7
+hh_religion_HINDUISM,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,3608
+hh_religion_ISLAM,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,185
+hh_ownrent_GIVEN_BY_GOVERNMENT,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,152
+hh_ownrent_LEASED,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,5
+hh_ownrent_OWNED,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,3398
+hh_ownrent_OWNED_BUT_SHARED,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,25
+hh_ownrent_RENTED,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,219
+hh_ownrent_UNKNOWN,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,1
+hh_electricity_NO,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,246
+hh_electricity_UNKNOWN,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,1
+hh_electricity_YES_GOVERNMENT,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,1194
+hh_electricity_YES_PRIVATE,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,2359
+hh_latrine_COMMON,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,16
+hh_latrine_NONE,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,2784
+hh_latrine_OWNED,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,0,1000
+hh_latrine_UNKNOWN,hh_covariates,,household_characteristics.dta,one 0/1 column per category; rooms/beds capped at 99.5th pct,1,0
+nbr_has_ties,neighborhood,combined,network + household covariates,0 if no ties (nbr_has_ties); caste similarity only where both known,1,3800
+nbr_mean_rooms,neighborhood,combined,network + household covariates,0 if no ties (nbr_has_ties); caste similarity only where both known,0,3800
+nbr_mean_beds,neighborhood,combined,network + household covariates,0 if no ties (nbr_has_ties); caste similarity only where both known,0,3747
+nbr_share_private_elec,neighborhood,combined,network + household covariates,0 if no ties (nbr_has_ties); caste similarity only where both known,0,3754
+nbr_same_religion,neighborhood,combined,network + household covariates,0 if no ties (nbr_has_ties); caste similarity only where both known,0,3788
+nbr_same_electricity,neighborhood,combined,network + household covariates,0 if no ties (nbr_has_ties); caste similarity only where both known,0,3656
+nbr_same_roof,neighborhood,combined,network + household covariates,0 if no ties (nbr_has_ties); caste similarity only where both known,0,3571
+nbr_mean_abs_rooms_diff,neighborhood,combined,network + household covariates,0 if no ties (nbr_has_ties); caste similarity only where both known,0,3793
+nbr_mean_abs_beds_diff,neighborhood,combined,network + household covariates,0 if no ties (nbr_has_ties); caste similarity only where both known,0,3752
+nbr_caste_defined,neighborhood,combined,network + household covariates,0 if no ties (nbr_has_ties); caste similarity only where both known,0,3789
+nbr_same_caste,neighborhood,combined,network + household covariates,0 if no ties (nbr_has_ties); caste similarity only where both known,0,3707

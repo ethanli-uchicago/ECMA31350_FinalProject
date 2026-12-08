@@ -1,0 +1,76 @@
+feature,mean,min,max,folds non-zero,folds positive,folds negative,sign consistent,block,channel,measure
+hh_caste_GENERAL,-0.15916202898925821,-0.21237808124756755,-0.09007451104746658,5,0,5,True,C,(not a channel),hh_caste_GENERAL
+hh_religion_HINDUISM,-0.15410018776271336,-0.18441786404319918,-0.08959697369668727,5,0,5,True,C,(not a channel),hh_religion_HINDUISM
+hh_caste_OBC,-0.12857177733936476,-0.15891078295525793,-0.09952694920254371,5,0,5,True,C,(not a channel),hh_caste_OBC
+nbr_share_private_elec,-0.09427334489540419,-0.16811831599350263,-0.03827499989152946,5,0,5,True,N,(not a channel),nbr_share_private_elec
+net_visitcome_eigenvector,0.08909783185355206,0.0,0.15322810759471842,4,4,0,True,O,visitcome,eigenvector
+nbr_mean_rooms,-0.0785995594331245,-0.11018056793238504,-0.050612809140618664,5,0,5,True,N,(not a channel),nbr_mean_rooms
+hh_electricity_YES_PRIVATE,-0.06720094780310136,-0.10567178969318801,-0.029613714030807457,5,0,5,True,C,(not a channel),hh_electricity_YES_PRIVATE
+hh_latrine_NONE,0.062169773092475775,0.03938712935600354,0.08429674089662477,5,5,0,True,C,(not a channel),hh_latrine_NONE
+net_visitgo_leader_dist_none,-0.05888280465657107,-0.0944188363527178,0.0,4,0,4,True,L,visitgo,leader_dist_none
+hh_electricity_YES_GOVERNMENT,0.04994006394163251,0.029400736516077403,0.06755766446014229,5,5,0,True,C,(not a channel),hh_electricity_YES_GOVERNMENT
+net_nonrel_leader_dist_none,-0.046187390976217754,-0.10294363646038311,0.0,3,0,3,True,L,nonrel,leader_dist_none
+net_medic_harmonic_closeness,0.04006529319558112,0.008806172195914636,0.05817578643760112,5,5,0,True,O,medic,harmonic_closeness
+nbr_same_roof,-0.038585248968408044,-0.09289107958750614,0.0,3,0,3,True,N,(not a channel),nbr_same_roof
+net_visitcome_leaders_within2,-0.0375088508385427,-0.07622765633734435,0.0,4,0,4,True,L,visitcome,leaders_within2
+hh_roof5,-0.036292663863090976,-0.06801408459469103,0.0,3,0,3,True,C,(not a channel),hh_roof5
+net_giveadvice_eigenvector,0.036021421234328846,0.0,0.0594071477158279,4,4,0,True,O,giveadvice,eigenvector
+net_lendmoney_leader_dist_none,-0.0342408722123733,-0.07303158487724726,-0.005543469528520258,5,0,5,True,L,lendmoney,leader_dist_none
+net_nonrel_harmonic_closeness,0.03280035787410158,0.0,0.09552687623061672,2,2,0,True,O,nonrel,harmonic_closeness
+net_keroricecome_leader_dist_none,-0.030840468013928247,-0.08628669999647882,0.0,3,0,3,True,L,keroricecome,leader_dist_none
+net_helpdecision_reach2,-0.028860843371597868,-0.0685552901856162,0.0,3,0,3,True,O,helpdecision,reach2
+nbr_mean_beds,-0.028194554525015587,-0.07235003477453827,-0.0017952471175643253,5,0,5,True,N,(not a channel),nbr_mean_beds
+net_visitgo_leader_dist_3plus,-0.027188153193662124,-0.05609679533146648,0.0,4,0,4,True,L,visitgo,leader_dist_3plus
+net_medic_betweenness,0.02589182010783756,0.0,0.06098465229117278,3,3,0,True,O,medic,betweenness
+hh_beds,-0.02522829079877133,-0.040156665531146406,-0.010341269259911854,5,0,5,True,C,(not a channel),hh_beds
+net_rel_harmonic_closeness,0.023477779895667395,0.0,0.059857881660210076,3,3,0,True,O,rel,harmonic_closeness
+nbr_same_electricity,-0.02279827941463272,-0.056324809495416954,0.0,3,0,3,True,N,(not a channel),nbr_same_electricity
+net_keroricecome_leader_share_nbrs,0.02121382741114017,0.0,0.0584558943006322,4,4,0,True,L,keroricecome,leader_share_nbrs
+hh_caste_UNKNOWN,0.020751868811653605,0.0,0.05063776506969727,4,4,0,True,C,(not a channel),hh_caste_UNKNOWN
+net_lendmoney_harmonic_closeness,0.01858557718674792,0.0,0.07658900670535418,2,2,0,True,O,lendmoney,harmonic_closeness
+net_giveadvice_kcore,0.017878552867910992,0.0,0.037566392414589485,3,3,0,True,O,giveadvice,kcore
+net_keroricecome_harmonic_closeness,0.017762417247910875,0.0,0.047463353666583274,3,3,0,True,O,keroricecome,harmonic_closeness
+net_nonrel_leader_dist_3plus,0.01726785947786763,0.0,0.04775694921727975,3,3,0,True,L,nonrel,leader_dist_3plus
+net_rel_eigenvector,0.016954043493302057,0.0,0.033464212245241945,4,4,0,True,O,rel,eigenvector
+net_helpdecision_avg_nbr_degree,-0.016929192168168683,-0.07046135627747636,0.0,2,0,2,True,O,helpdecision,avg_nbr_degree
+net_giveadvice_harmonic_closeness,0.01686531827279534,0.0,0.03969234531398027,3,3,0,True,O,giveadvice,harmonic_closeness
+net_giveadvice_betweenness,0.014875143564998836,0.0,0.06311229699016807,2,2,0,True,O,giveadvice,betweenness
+net_nonrel_betweenness,0.014786520274729372,0.0,0.05408219741174282,2,2,0,True,O,nonrel,betweenness
+net_borrowmoney_leaders_within2,-0.014636897473641016,-0.06010771598197073,0.0,2,0,2,True,L,borrowmoney,leaders_within2
+net_visitgo_eigenvector,0.012869485152397036,0.0,0.0495329837500293,3,3,0,True,O,visitgo,eigenvector
+hh_roof2,0.012506739349665097,0.0,0.051128306058908356,2,2,0,True,C,(not a channel),hh_roof2
+hh_roof3,-0.011526923021651678,-0.04572158401421657,0.0,3,0,3,True,C,(not a channel),hh_roof3
+net_rel_avg_nbr_degree,0.011199080081162643,0.0,0.03931587391955844,2,2,0,True,O,rel,avg_nbr_degree
+net_borrowmoney_leader_dist_3plus,-0.009343614549654902,-0.04671807274827451,0.0,1,0,1,True,L,borrowmoney,leader_dist_3plus
+hh_roof4,0.009244953134994951,0.0,0.025211568564147326,2,2,0,True,C,(not a channel),hh_roof4
+hh_religion_CHRISTIANITY,0.00922008502711013,0.0,0.02548092617717072,4,4,0,True,C,(not a channel),hh_religion_CHRISTIANITY
+hh_latrine_OWNED,-0.008312068564245148,-0.03815104162364272,0.0,2,0,2,True,C,(not a channel),hh_latrine_OWNED
+hh_ownrent_GIVEN_BY_GOVERNMENT,0.00757125318142258,0.0,0.029916230409079085,2,2,0,True,C,(not a channel),hh_ownrent_GIVEN_BY_GOVERNMENT
+net_borrowmoney_eigenvector,-0.00753859306914857,-0.03769296534574285,0.0,1,0,1,True,O,borrowmoney,eigenvector
+net_nonrel_leader_dist_2,0.007242786201159375,0.0,0.018994207974148133,2,2,0,True,L,nonrel,leader_dist_2
+net_visitcome_clustering,0.006418207546929662,0.0,0.026637178803095865,2,2,0,True,O,visitcome,clustering
+net_keroricego_leaders_within3,-0.006264387645513134,-0.03132193822756567,0.0,1,0,1,True,L,keroricego,leaders_within3
+net_visitcome_leaders_within3,-0.005542887409450054,-0.02771443704725027,0.0,1,0,1,True,L,visitcome,leaders_within3
+net_nonrel_leader_share_nbrs,-0.005526457304236358,-0.027632286521181788,0.0,1,0,1,True,L,nonrel,leader_share_nbrs
+net_borrowmoney_reach2,-0.005440678082085254,-0.027203390410426274,0.0,1,0,1,True,O,borrowmoney,reach2
+net_keroricecome_leader_dist_3plus,0.005261266289848734,0.0,0.02630633144924367,1,1,0,True,L,keroricecome,leader_dist_3plus
+net_medic_leader_dist_3plus,0.005080312185779699,0.0,0.025401560928898496,1,1,0,True,L,medic,leader_dist_3plus
+net_rel_leader_dist_1,0.005020508869647129,0.0,0.025102544348235646,1,1,0,True,L,rel,leader_dist_1
+net_rel_leaders_within2,0.004925709910329141,0.0,0.024628549551645708,1,1,0,True,L,rel,leaders_within2
+net_nonrel_leaders_within3,-0.00373212321505549,-0.01866061607527745,0.0,1,0,1,True,L,nonrel,leaders_within3
+hh_electricity_UNKNOWN,0.0032101425821100234,0.0,0.016050712910550116,1,1,0,True,C,(not a channel),hh_electricity_UNKNOWN
+net_keroricego_eigenvector,0.003169997797097109,0.0,0.015849988985485546,1,1,0,True,O,keroricego,eigenvector
+net_borrowmoney_betweenness,-0.0026051822338502674,-0.013025911169251338,0.0,1,0,1,True,O,borrowmoney,betweenness
+nbr_mean_abs_rooms_diff,-0.002441128036432235,-0.012205640182161175,0.0,1,0,1,True,N,(not a channel),nbr_mean_abs_rooms_diff
+hh_caste_SC,0.002232283074223001,0.0,0.011161415371115004,1,1,0,True,C,(not a channel),hh_caste_SC
+net_borrowmoney_leader_dist_2,0.0021646561567537003,0.0,0.0108232807837685,1,1,0,True,L,borrowmoney,leader_dist_2
+net_rel_leaders_within1,0.0020780060340295408,0.0,0.010390030170147703,1,1,0,True,L,rel,leaders_within1
+nbr_mean_abs_beds_diff,-0.001875831166949668,-0.00937915583474834,0.0,1,0,1,True,N,(not a channel),nbr_mean_abs_beds_diff
+hh_caste_MINORITY,0.0017227165335694217,0.0,0.008613582667847109,1,1,0,True,C,(not a channel),hh_caste_MINORITY
+net_templecompany_eigenvector,0.0014852224523212404,0.0,0.0074261122616062014,1,1,0,True,O,templecompany,eigenvector
+net_borrowmoney_clustering,-0.0012010398891891662,-0.006005199445945831,0.0,1,0,1,True,O,borrowmoney,clustering
+net_medic_clustering,0.0011956726596970457,0.0,0.005978363298485228,1,1,0,True,O,medic,clustering
+net_medic_leader_dist_none,-0.0011062014537871821,-0.00553100726893591,0.0,1,0,1,True,L,medic,leader_dist_none
+net_helpdecision_leaders_within3,-0.0009761997485632015,-0.004880998742816008,0.0,1,0,1,True,L,helpdecision,leaders_within3
+net_templecompany_harmonic_closeness,0.0005545164798385259,0.0,0.0027725823991926295,1,1,0,True,O,templecompany,harmonic_closeness
+net_keroricecome_leaders_within3,-0.00044347454166094853,-0.0022173727083047426,0.0,1,0,1,True,L,keroricecome,leaders_within3

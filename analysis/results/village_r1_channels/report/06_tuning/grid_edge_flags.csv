@@ -1,0 +1,19 @@
+model,sample,setting,runs,at a grid edge,share
+Random forest,main,mtry,75,40,0.5333333333333333
+Random forest,main,min_leaf,75,74,0.9866666666666667
+Random forest,all_nonleaders,mtry,75,37,0.49333333333333335
+Random forest,all_nonleaders,min_leaf,75,73,0.9733333333333334
+Boosting,main,num_leaves,75,47,0.6266666666666667
+Boosting,all_nonleaders,num_leaves,75,59,0.7866666666666666
+Elastic net,main,alpha,75,61,0.8133333333333334
+Elastic net,main,lam_index,75,3,0.04
+Elastic net,all_nonleaders,alpha,75,74,0.9866666666666667
+Elastic net,all_nonleaders,lam_index,75,0,0.0
+Lasso (CV),main,lam_index,75,5,0.06666666666666667
+Lasso (CV),all_nonleaders,lam_index,75,0,0.0
+Lasso (1-SE),main,lam_index,75,63,0.84
+Lasso (1-SE),all_nonleaders,lam_index,75,29,0.38666666666666666
+Relaxed lasso,main,lam_index,75,6,0.08
+Relaxed lasso,main,gamma,75,21,0.28
+Relaxed lasso,all_nonleaders,lam_index,75,0,0.0
+Relaxed lasso,all_nonleaders,gamma,75,34,0.4533333333333333

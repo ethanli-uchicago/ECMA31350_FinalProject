@@ -10,6 +10,7 @@ rows of each fold, so held-out households never influence their own predictions.
 import os
 import json
 import time
+from itertools import combinations, permutations
 from pathlib import Path
 
 import numpy as np
@@ -37,22 +38,36 @@ SEED = 20261203
 N_JOBS = int(os.environ.get("MF_JOBS", "5"))
 assert SPLIT in ("village", "household")
 
-RESULTS = Path(__file__).resolve().parent / "results" / f"{SPLIT}_r{N_REPEATS}"
+# LAYERS (decision 2026-12-07): "channels" drops the combined layer from the own-position
+# and leader features, so the models see the 12 channels only; "all" keeps it (old runs).
+LAYERS = os.environ.get("MF_LAYERS", "channels")
+assert LAYERS in ("channels", "all")
 
-SAMPLES = {"primary": "primary_nonleaders_43.parquet",
-           "surveyed": "primary_surveyed_only.parquet"}
+RESULTS = (Path(__file__).resolve().parent / "results"
+           / f"{SPLIT}_r{N_REPEATS}{'_channels' if LAYERS == 'channels' else ''}")
 
-# Nested feature blocks (groups are the `group` column of the feature dictionary).
-BLOCK_GROUPS = {
-    "B1": ["hh_covariates", "caste", "survey_flag"],
-    "B2": ["hh_covariates", "caste", "survey_flag", "own_position"],
-    "B3": ["hh_covariates", "caste", "survey_flag", "own_position", "leader_relation"],
-    "B4": ["hh_covariates", "caste", "survey_flag", "own_position", "leader_relation",
-           "neighborhood"],
-}
-BLOCK_LABELS = {"B1": "covariates + caste + flags", "B2": "+ own network position",
-                "B3": "+ leader relations", "B4": "+ neighborhood (all)"}
-BLOCKS = list(BLOCK_GROUPS)
+# Main sample: surveyed non-leaders (decision 2026-12-05). Comparison: all non-leaders.
+SAMPLES = {"main": "main_surveyed_nonleaders.parquet",
+           "all_nonleaders": "all_nonleaders.parquet"}
+
+# Feature blocks (decision 2026-12-07): every non-empty subset of the four parts below, so
+# every order of adding them can be read off. Parts are `group` values of the dictionary.
+BLOCK_PARTS = {"C": ["hh_covariates", "caste", "survey_flag"], "O": ["own_position"],
+               "L": ["leader_relation"], "N": ["neighborhood"]}
+PART_LABELS = {"C": "covariates", "O": "own position", "L": "leader ties", "N": "neighborhood"}
+PARTS = list(BLOCK_PARTS)
+BLOCKS = ["+".join(c) for k in range(1, len(PARTS) + 1) for c in combinations(PARTS, k)]
+FULL = "+".join(PARTS)
+
+
+def block_parts(block):
+    return block.split("+")
+
+
+def order_paths():
+    """The 24 orders of adding the parts, each as the list of blocks it passes through."""
+    return [["+".join(p for p in PARTS if p in order[:i + 1]) for i in range(len(PARTS))]
+            for order in permutations(PARTS)]
 
 EPS = 1e-6  # probabilities are clipped to [EPS, 1 - EPS] for log loss
 
@@ -69,7 +84,11 @@ def feature_dictionary():
 
 def block_features(block):
     fd = feature_dictionary()
-    return fd.loc[fd["group"].isin(BLOCK_GROUPS[block]), "feature"].tolist()
+    groups = [g for p in block_parts(block) for g in BLOCK_PARTS[p]]
+    keep = fd["group"].isin(groups)
+    if LAYERS == "channels":  # neighborhood features stay (neighbor = tied on any channel)
+        keep &= ~((fd["layer"] == "combined") & fd["group"].isin(["own_position", "leader_relation"]))
+    return fd.loc[keep, "feature"].tolist()
 
 
 # ---------------------------------------------------------------- folds
@@ -85,15 +104,17 @@ def village_folds(rates, k, rng):
 
 
 def make_outer_folds():
-    """Outer folds for every repeat, built on the primary sample and shared by both
-    samples (the surveyed file is a subset of the primary rows), so all models and
-    samples are scored on the same held-out households."""
-    df = load_sample("primary")
+    """Outer folds for every repeat, shared by both samples so all models and samples are
+    scored on the same held-out villages. Rows cover every household in the comparison
+    file (all non-leaders), which contains the main sample. Village folds are balanced on
+    the main sample's village take-up; household folds are drawn on the comparison file."""
+    df = load_sample("all_nonleaders")
+    main = load_sample("main")
     rows = []
     for r in range(N_REPEATS):
         rng = np.random.default_rng(SEED + r)
         if SPLIT == "village":
-            vf = village_folds(df.groupby("village")["MF"].mean(), N_OUTER, rng)
+            vf = village_folds(main.groupby("village")["MF"].mean(), N_OUTER, rng)
             fold = df["village"].map(vf).to_numpy()
         else:
             skf = StratifiedKFold(N_OUTER, shuffle=True, random_state=SEED + r)
@@ -149,7 +170,7 @@ def calibration_bins(y, p, n_bins=10):
 # ---------------------------------------------------------------- preprocessing
 def standardize(Xtr, Xte):
     """Mean 0, variance 1 using training rows only (Lectures 3-4, p.3). Columns that are
-    constant in the training rows are dropped (e.g. `surveyed` in the surveyed file)."""
+    constant in the training rows are dropped (e.g. `surveyed` in the main sample)."""
     mu, sd = Xtr.mean(0), Xtr.std(0)
     keep = sd > 0
     return (Xtr[:, keep] - mu[keep]) / sd[keep], (Xte[:, keep] - mu[keep]) / sd[keep], keep
@@ -464,7 +485,7 @@ def run_nested(model, sample, block, force=False):
     return preds, infos
 
 
-def run_all(model, samples=("primary", "surveyed"), blocks=BLOCKS, force=False):
+def run_all(model, samples=("main", "all_nonleaders"), blocks=BLOCKS, force=False):
     out = [run_nested(model, s, b, force) for s in samples for b in blocks]
     return (pd.concat([o[0] for o in out], ignore_index=True),
             pd.concat([o[1] for o in out], ignore_index=True))

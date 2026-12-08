@@ -1,0 +1,27 @@
+feature,mean,min,max,folds non-zero,folds positive,folds negative,sign consistent,block,channel,measure
+hh_electricity_YES_PRIVATE,-0.10253398960222126,-0.17266203713089007,-0.054672749994846684,5,0,5,True,C,(not a channel),hh_electricity_YES_PRIVATE
+hh_caste_GENERAL,-0.0957210288347012,-0.20480078740515537,0.0,4,0,4,True,C,(not a channel),hh_caste_GENERAL
+hh_caste_SC,0.07180933956611717,0.0,0.10987720840768513,4,4,0,True,C,(not a channel),hh_caste_SC
+nbr_share_private_elec,-0.06717845759702812,-0.178399070097474,-0.011174416774850019,5,0,5,True,N,(not a channel),nbr_share_private_elec
+nbr_mean_rooms,-0.05136012346802894,-0.0756229323663202,-0.004806115762351343,5,0,5,True,N,(not a channel),nbr_mean_rooms
+net_visitcome_eigenvector,0.04793569578604731,0.0,0.0981930171673154,3,3,0,True,O,visitcome,eigenvector
+net_visitgo_avg_nbr_degree,-0.03987277328258496,-0.10123932316887384,0.0,2,0,2,True,O,visitgo,avg_nbr_degree
+net_nonrel_avg_nbr_degree,-0.027383365395911373,-0.11554888572362644,0.0,2,0,2,True,O,nonrel,avg_nbr_degree
+hh_roof5,-0.025081457604950473,-0.06643044599174594,0.0,3,0,3,True,C,(not a channel),hh_roof5
+net_medic_betweenness,0.02498584320264998,0.0,0.06716778152978828,2,2,0,True,O,medic,betweenness
+net_nonrel_leaders_within3,-0.02289315207452589,-0.10333917422610017,0.0,2,0,2,True,L,nonrel,leaders_within3
+nbr_same_electricity,-0.02229695814512574,-0.06088021768302221,0.0,2,0,2,True,N,(not a channel),nbr_same_electricity
+hh_religion_HINDUISM,-0.021745145574759966,-0.05621096845662577,0.0,2,0,2,True,C,(not a channel),hh_religion_HINDUISM
+net_giveadvice_harmonic_closeness,0.015300854722365786,0.0,0.040323426639056165,2,2,0,True,O,giveadvice,harmonic_closeness
+nbr_mean_beds,-0.013607453478493717,-0.06803726739246858,0.0,1,0,1,True,N,(not a channel),nbr_mean_beds
+hh_caste_MINORITY,0.008346139955982018,0.0,0.02679497931533162,2,2,0,True,C,(not a channel),hh_caste_MINORITY
+hh_religion_CHRISTIANITY,0.006747442429295215,0.0,0.03373721214647608,1,1,0,True,C,(not a channel),hh_religion_CHRISTIANITY
+hh_roof4,0.006108917232331106,0.0,0.030544586161655528,1,1,0,True,C,(not a channel),hh_roof4
+net_nonrel_betweenness,0.005839315190308514,0.0,0.02919657595154257,1,1,0,True,O,nonrel,betweenness
+net_rel_eigenvector,0.005301508595833727,0.0,0.026507542979168634,1,1,0,True,O,rel,eigenvector
+net_visitgo_eigenvector,0.004046005098046253,0.0,0.020230025490231264,1,1,0,True,O,visitgo,eigenvector
+net_giveadvice_eigenvector,0.0016763715311269797,0.0,0.008381857655634898,1,1,0,True,O,giveadvice,eigenvector
+net_nonrel_leader_dist_1,-0.0014850138700432803,-0.007425069350216402,0.0,1,0,1,True,L,nonrel,leader_dist_1
+net_borrowmoney_leader_dist_3plus,-0.0013320194917918358,-0.006660097458959179,0.0,1,0,1,True,L,borrowmoney,leader_dist_3plus
+net_templecompany_harmonic_closeness,0.0013269597683955678,0.0,0.006634798841977839,1,1,0,True,O,templecompany,harmonic_closeness
+nbr_mean_abs_beds_diff,-8.406438214435192e-05,-0.0004203219107217596,0.0,1,0,1,True,N,(not a channel),nbr_mean_abs_beds_diff

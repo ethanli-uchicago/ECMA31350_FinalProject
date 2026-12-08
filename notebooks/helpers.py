@@ -153,8 +153,14 @@ def own_position(a, d, prefix):
     }
 
 
+LEADER_DIST_BINS = ["1", "2", "3plus", "none"]
+
+
 def leader_relations(a, d, leader, prefix):
-    """Simple counts and distances relative to leaders (no diffusion centrality, by decision)."""
+    """Simple counts and distances relative to leaders (no diffusion centrality, by decision).
+
+    Steps to the nearest leader enter as four 0/1 categories (1, 2, 3 or more, no path),
+    not as a number (decision 2026-12-05: leader distance as categories)."""
     n = len(a)
     deg = a.sum(1)
     is_leader = leader[None, :] == 1
@@ -162,8 +168,10 @@ def leader_relations(a, d, leader, prefix):
     np.fill_diagonal(dl, np.inf)  # a household is not its own nearest leader
     nearest = np.where(dl.min(1) < UNREACHABLE, dl.min(1), UNREACHABLE)
     return {
-        f"{prefix}_nearest_leader_dist": nearest,
-        f"{prefix}_leader_reachable": (nearest < UNREACHABLE).astype(int),
+        f"{prefix}_leader_dist_1": (nearest == 1).astype(int),
+        f"{prefix}_leader_dist_2": (nearest == 2).astype(int),
+        f"{prefix}_leader_dist_3plus": ((nearest >= 3) & (nearest < UNREACHABLE)).astype(int),
+        f"{prefix}_leader_dist_none": (nearest == UNREACHABLE).astype(int),
         f"{prefix}_leaders_within1": ((d == 1) & is_leader).sum(1),
         f"{prefix}_leaders_within2": ((d >= 1) & (d <= 2) & is_leader).sum(1),
         f"{prefix}_leaders_within3": ((d >= 1) & (d <= 3) & is_leader).sum(1),
