@@ -1,24 +1,22 @@
-"""Group lasso (logit) over relationship channels.  DRAFT, lives in ethan-scratch.
+"""Group lasso (logit) over relationship channels.
 
-Idea 1 of the project plan: which network channels predict household take-up?
+Core Idea of the Project: which network channels predict household take-up?
 Each of the 12 survey channels (borrow money, lend money, give advice, ...) is one GROUP of
 features (its own-position and leader-relation features, 14 columns per channel). The group
 lasso penalty  lam * sum_g sqrt(p_g) * ||b_g||_2  keeps or drops a whole channel at once, so
 "which channels matter" is read off directly, instead of lasso picking one correlated column
 from each channel.
 
+Objective function:
     minimize   (1/n) * logloss(b0, b_ctrl, b_groups)  +  lam * sum_g sqrt(p_g) * ||b_g||_2
 
-Household covariates, caste and survey flags are UNPENALIZED controls (as in the plan: "only
-beta penalized"), so a channel is selected only if it adds signal beyond them.
-
-Design choices (all switchable below, none discussed with the team yet):
-  * groups are whitened (orthonormalized) inside the training rows, as Yuan and Lin (2006) and
+Design choices:
+    - groups are orthonormalized inside the training rows, as Yuan and Lin (2006) and
     Huang and Montoya (2020) recommend, so the penalty does not depend on how a channel's
-    correlated columns are scaled or coded;
-  * the combined (union) layer is left out by default, because it is the union of the 12 channels
+    correlated columns are scaled;
+    - the combined (union) layer is left out by default, because it is the union of the 12 channels
     (redundant) and its neighborhood-composition features sit on it;
-  * evaluation reuses the saved village-blocked outer folds and the inner-fold rule of
+    - evaluation reuses the saved village-blocked outer folds and the inner-fold rule of
     analysis/models.py, so scores are on the same held-out households as the existing models.
 
 Run:   python group_lasso_channels.py --test        (solver checks only, ~seconds)
