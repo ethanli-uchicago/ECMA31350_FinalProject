@@ -1,0 +1,31 @@
+Group-Lasso Psuedocode
+
+Lambda grid: 20 values, from "zeroes all channels" down to 1/1000 of that?
+- Or is it better to let machine define lambda?
+
+Load data, merge with village-level outer fold assignments
+
+Define helper function for “whitening” - rescale and uncorrelated the variables (like better Z-scoring)
+
+Define helper function to prepare the training and testing datasets
+
+Define helper function to fit the group lasso
+# Ask claude for modules here
+
+For each outer fold f:
+    train = other folds; test = fold f
+
+    # inner CV to choose lambda (never touches test)
+    for each inner split of train (by village):
+        whiten using inner-train only
+        for lam in grid (strong → weak, warm-started):
+            fit group lasso; record validation log loss
+    best_lam = argmin of mean validation loss across inner splits
+
+    whiten using all of train; refit at best_lam
+    predict test; record which channels were kept
+    also predict test with controls-only model
+
+Pool held-out predictions across outer folds
+Report Brier, log loss, AUC (group lasso vs controls-only)
+Report, per channel, share of outer folds in which it was kept
