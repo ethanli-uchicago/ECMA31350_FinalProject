@@ -1,5 +1,16 @@
 # Microfinance take-up: data build and analysis
 
+Project by Jackson Giampa, A.K. Kumar, Ethan Li, and Jude Whitten.
+
+The README is not up to date as we have worked on it since it was first generated.
+
+
+
+
+
+
+
+
 Final project, ML in Econ. Question: which household and network features predict whether a household took up microfinance in the BCDJ (2013) villages?
 
 The project has two stages, kept in separate folders:
