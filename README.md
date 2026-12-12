@@ -4,6 +4,8 @@ Project by Jackson Giampa, A.K. Kumar, Ethan Li, and Jude Whitten.
 
 The README is not up to date as we have worked on it since it was first generated.
 
+Also, the group lasso is under ethan-scratch still. The other scripts have been compiled by A.K. nicely in the below portion of this README.
+
 
 
 
